@@ -1,0 +1,149 @@
+/* V.O.Tamm OÜ – näidis. Kujunduse eripära: pearaamatu joonelised read ja numbrid. */
+@font-face { font-family: "Manrope"; font-weight: 500 800; font-display: swap;
+  src: url("/naidis/v-o-tamm/fondid/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; font-weight: 500 800; font-display: swap;
+  src: url("/naidis/v-o-tamm/fondid/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Sans 3"; font-weight: 400 600; font-display: swap;
+  src: url("/naidis/v-o-tamm/fondid/sourcesans3-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Sans 3"; font-weight: 400 600; font-display: swap;
+  src: url("/naidis/v-o-tamm/fondid/sourcesans3-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --taust: #f4f7f5;
+  --pind: #ffffff;
+  --tint: #14231f;
+  --hall: #4a5a55;
+  --mand: #1d5c4f;
+  --mand-tume: #163f37;
+  --mand-hele: #e9f1ee;
+  --ooker: #e7c867;
+  --joon: #d6e2dd;
+  --pais-korgus: 4.25rem;
+  --raadius: 14px;
+  --laius: 72rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { margin: 0; background: var(--taust); color: var(--tint);
+  font: 400 1.0625rem/1.65 "Source Sans 3", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Manrope", system-ui, sans-serif; line-height: 1.15; margin: 0 0 .6em; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+a { color: var(--mand); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ooker); outline-offset: 3px; border-radius: 4px; }
+section[id] { scroll-margin-top: calc(var(--pais-korgus) + 1rem); }
+.peidetud { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vahele { position: absolute; left: 1rem; top: -4rem; background: var(--mand); color: #fff; padding: .6rem 1rem; border-radius: 8px; z-index: 50; }
+.vahele:focus { top: .75rem; }
+
+/* Päis */
+.pais { position: sticky; top: 0; z-index: 20; background: rgba(244, 247, 245, .94);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--joon); }
+.pais__sisu { max-width: var(--laius); margin: 0 auto; padding: 0 1.25rem; height: var(--pais-korgus);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--tint); min-height: 44px; }
+.logo__mark { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 9px;
+  background: var(--mand); color: #fff; font: 800 .95rem "Manrope", sans-serif; }
+.logo__nimi { font: 800 1.2rem "Manrope", sans-serif; }
+.menuu { display: flex; align-items: center; gap: .35rem; }
+.menuu a { color: var(--tint); text-decoration: none; font-weight: 600; padding: .65rem .8rem; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+.menuu a:hover { background: var(--mand-hele); }
+.menuu .menuu__nupp { background: var(--mand); color: #fff; }
+.menuu .menuu__nupp:hover { background: var(--mand-tume); }
+.menuu-nupp { display: none; width: 44px; height: 44px; border: 1px solid var(--joon); background: var(--pind); border-radius: 10px; cursor: pointer; position: relative; }
+.menuu-nupp__joon, .menuu-nupp__joon::before, .menuu-nupp__joon::after { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--tint); content: ""; }
+.menuu-nupp__joon { top: 21px; }
+.menuu-nupp__joon::before { top: -7px; left: 0; right: 0; }
+.menuu-nupp__joon::after { top: 7px; left: 0; right: 0; }
+
+/* Hero: pearaamatu jooned taustal */
+.hero { max-width: var(--laius); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 1.25rem;
+  display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
+.hero__eel { font: 700 .85rem "Manrope", sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--mand); }
+.hero__tekst { font-size: 1.2rem; color: var(--hall); max-width: 34rem; }
+.hero__nupud { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.nupp { display: inline-flex; align-items: center; min-height: 48px; padding: .75rem 1.3rem; border-radius: 10px;
+  font: 700 1rem "Manrope", sans-serif; text-decoration: none; }
+.nupp--pohi { background: var(--mand); color: #fff; }
+.nupp--pohi:hover { background: var(--mand-tume); }
+.nupp--teine { border: 2px solid var(--mand); color: var(--mand); }
+.nupp--teine:hover { background: var(--mand-hele); }
+.hero__kaart { position: relative; }
+.pearaamat { background: var(--pind); border-radius: var(--raadius); box-shadow: 0 24px 50px -28px rgba(20, 35, 31, .45);
+  padding: 1.25rem 1.5rem 1.5rem 2.25rem; position: relative;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 2.95rem, var(--joon) 2.95rem 3rem);
+  background-position: 0 1.25rem; background-repeat: repeat-x; background-size: 100% 15rem; }
+.pearaamat::before { content: ""; position: absolute; left: 1.2rem; top: 0; bottom: 0; width: 2px; background: var(--ooker); }
+.pearaamat__rida { display: grid; grid-template-columns: 1.4fr 1fr 1fr; height: 3rem; align-items: center;
+  font-variant-numeric: tabular-nums; color: var(--hall); }
+.pearaamat__rida span:not(:first-child) { text-align: right; color: var(--mand); font-weight: 600; }
+.pearaamat__rida--pais { font: 700 .8rem "Manrope", sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--tint); }
+.pearaamat__rida--pais span:not(:first-child) { color: var(--tint); }
+.pearaamat__rida--summa { font-weight: 700; color: var(--tint); border-top: 3px double var(--mand); }
+
+/* Sektsioonid */
+.sektsioon { padding: clamp(3.5rem, 8vw, 6rem) 1.25rem; }
+.sektsioon--toon { background: var(--mand-hele); }
+.sektsioon--tume { background: var(--mand-tume); color: #fff; }
+.sektsioon__sisu { max-width: var(--laius); margin: 0 auto; }
+.eelpealkiri { font: 700 .85rem "Manrope", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--mand); }
+.eelpealkiri--hele { color: var(--ooker); }
+.sissejuhatus { max-width: 40rem; color: var(--hall); font-size: 1.125rem; }
+.sektsioon--tume .sissejuhatus { color: #cfe3dc; }
+
+.teenused { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.teenus { background: var(--pind); border: 1px solid var(--joon); border-radius: var(--raadius); padding: 1.5rem 1.5rem 1.25rem;
+  border-left: 4px solid var(--mand); }
+.teenus p { color: var(--hall); margin: 0; }
+.teenus--lai { grid-column: 1 / -1; }
+
+.sammud { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: none; }
+.samm { background: var(--pind); border-radius: var(--raadius); padding: 1.5rem; }
+.samm p { color: var(--hall); margin: 0; }
+.samm__nr { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--ooker); color: var(--tint); font: 800 1.1rem "Manrope", sans-serif; margin-bottom: 1rem; }
+
+.faktid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.fakt { border-top: 3px double var(--mand); padding-top: 1.25rem; }
+.fakt__nr { font: 800 clamp(2rem, 4vw, 2.75rem) "Manrope", sans-serif; color: var(--mand); margin: 0 0 .25rem;
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fakt__tekst { color: var(--hall); margin: 0; }
+
+.kontakt { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
+.kontakt__list { list-style: none; margin: 0; padding: 0; }
+.kontakt__list li { display: flex; flex-direction: column; padding: 1rem 0; border-bottom: 1px solid rgba(255, 255, 255, .18); }
+.kontakt__silt { font: 700 .8rem "Manrope", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #cfe3dc; }
+.kontakt__list a, .kontakt__list span:not(.kontakt__silt) { color: #fff; font: 700 1.35rem "Manrope", sans-serif; overflow-wrap: anywhere; }
+
+.jalus { background: var(--tint); color: #d9e4e0; padding: 2rem 1.25rem; }
+.jalus__sisu { max-width: var(--laius); margin: 0 auto; }
+.jalus p { margin: .25rem 0; }
+.jalus a { color: #fff; }
+
+.naidisriba { background: var(--ooker); color: var(--tint); text-align: center; padding: .85rem 1rem; font: 600 .95rem "Source Sans 3", sans-serif; }
+.naidisriba a { color: var(--tint); font-weight: 700; }
+
+/* Tahvel */
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; }
+  .sammud { grid-template-columns: 1fr; }
+  .kontakt { grid-template-columns: 1fr; }
+}
+/* Mobiil */
+@media (max-width: 720px) {
+  .menuu-nupp { display: block; }
+  .menuu { display: none; position: absolute; top: var(--pais-korgus); left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--taust); border-bottom: 1px solid var(--joon); padding: .75rem 1.25rem 1.25rem; }
+  .menuu.menuu--lahti { display: flex; }
+  .teenused, .faktid { grid-template-columns: 1fr; }
+  .teenus--lai { grid-column: auto; }
+  .hero__nupud .nupp { width: 100%; justify-content: center; }
+}
