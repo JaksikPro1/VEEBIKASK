@@ -1,0 +1,52 @@
+[
+ {
+  "fail": "hero-r5wu0b6ouws.webp",
+  "roll": "hero",
+  "alt": "Pooleli ehitatud kahekorruseline elamu vineerseintega, esiplaanil virnastatud aknad.",
+  "laius": 1800,
+  "korgus": 1211,
+  "autor": "Ernie Journeys",
+  "allikas": "https://unsplash.com/photos/house-under-construction-with-stacked-windows-r5WU0B6OUws",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-ncirdhivep8.webp",
+  "roll": "teenus",
+  "alt": "Puitkarkassiga maja ehitus aia taga, sinise taeva all.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Troy Mortier",
+  "allikas": "https://unsplash.com/photos/wooden-house-frame-under-construction-behind-a-fence-nCiRDhiVeP8",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-birt6rxejuk.webp",
+  "roll": "teenus",
+  "alt": "Renoveeritav tuba, kus laed toetavad metallpostid ja põrandal on ehitusprügi ning tööriistad.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Stefan Lehner",
+  "allikas": "https://unsplash.com/photos/room-renovation-with-metal-support-poles-biRt6RXejuk",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-0zlhxh4c2gc.webp",
+  "roll": "teenus",
+  "alt": "Ehitusjärgus telliskivimaja puidust katusekarkassiga sinise taeva all.",
+  "laius": 1400,
+  "korgus": 1723,
+  "autor": "Divaris Shirichena",
+  "allikas": "https://unsplash.com/photos/brick-house-under-construction-0zlhxh4c2gc",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-ems5ghrvw7m.webp",
+  "roll": "teenus",
+  "alt": "Ehitusplatsi ülaltvaade: terastarindid, vundamendiplaadid ja liivane pind.",
+  "laius": 1400,
+  "korgus": 788,
+  "autor": "Iain",
+  "allikas": "https://unsplash.com/photos/an-aerial-view-of-a-building-under-construction-eMs5ghrVW7M",
+  "litsents": "Unsplash License"
+ }
+]
