@@ -1,0 +1,19 @@
+# Neid faile ei avaldata veebis (Cloudflare Workers assets)
+.git
+.gitignore
+.assetsignore
+.DS_Store
+.claude
+.vercel
+.wrangler
+node_modules
+*.md
+LOE-MIND.txt
+package.json
+package-lock.json
+wrangler.jsonc
+vercel.json
+worker.js
+kontakt.js
+api
+uus leht
