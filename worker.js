@@ -193,8 +193,8 @@ export default {
     }
 
     const vastus = await env.ASSETS.fetch(request);
-    // workers.dev testaadress ei tohi Google'isse minna
-    if (url.hostname.endsWith('.workers.dev')) {
+    // workers.dev testaadress ja kliendinäidised (/naidis/...) ei tohi Google'isse minna
+    if (url.hostname.endsWith('.workers.dev') || url.pathname.startsWith('/naidis/')) {
       const uus = new Response(vastus.body, vastus);
       uus.headers.set('X-Robots-Tag', 'noindex');
       return uus;

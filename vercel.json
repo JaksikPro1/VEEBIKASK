@@ -58,6 +58,15 @@
           "value": "application/manifest+json"
         }
       ]
+    },
+    {
+      "source": "/naidis/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

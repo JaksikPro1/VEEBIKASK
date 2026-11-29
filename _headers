@@ -21,3 +21,7 @@
 
 /site.webmanifest
   Content-Type: application/manifest+json
+
+# Kliendinäidised: Google ei tohi neid indekseerida
+/naidis/*
+  X-Robots-Tag: noindex, nofollow
