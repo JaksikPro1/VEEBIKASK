@@ -17,3 +17,7 @@ worker.js
 kontakt.js
 api
 uus leht
+naidis/_mall
+naidis/_pildipank
+*.py
+*.json.bak

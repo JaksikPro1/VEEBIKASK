@@ -1,0 +1,98 @@
+{
+  "slug": "v-o-tamm",
+  "nimi": "V.O.Tamm OÜ",
+  "logo_nimi": "V.O.Tamm",
+  "logo_ala": "Raamatupidamine",
+  "schema_tyyp": "AccountingService",
+  "title": "V.O.Tamm OÜ – raamatupidamine Tallinnas",
+  "description": "V.O.Tamm OÜ peab Tallinna väikeettevõtete raamatupidamist, arvestab palgad ja nõustab maksuküsimustes. Tegutseme alates 2009. Helista +372 5345 6799.",
+  "brand": "#1d5a45",
+  "telefon": "+372 5345 6799",
+  "epost": "votamm4@gmail.com",
+  "registrikood": "11807253",
+  "asutatud": "2009-12-08",
+  "koht": "Tallinn, Kesklinn",
+  "jalus_koht": "Tallinn",
+  "hero": {
+    "pilt": "raamatupidamine/hero-raamatupidaja-laud-kalkulaator.webp",
+    "silt": "Raamatupidamisbüroo · Tallinn",
+    "pealkiri": "Raamatupidamine korras. Tähtajad peetud.",
+    "tekst": "V.O.Tamm OÜ peab Tallinna väikeettevõtete raamatupidamist ja nõustab maksuküsimustes. Tegutseme alates 2009. aastast.",
+    "nupp2_tekst": "Küsi pakkumist",
+    "nupp2_teema": "Raamatupidamise pakkumine",
+    "faktid": [
+      [
+        "Alates",
+        "2009"
+      ],
+      [
+        "Asukoht",
+        "Tallinn, Kesklinn"
+      ],
+      [
+        "Tegevus",
+        "Raamatupidamine ja maksud"
+      ]
+    ]
+  },
+  "teenused": {
+    "pealkiri": "Kõik, mida ettevõtte raamatupidamine vajab",
+    "tekst": "Väikeettevõttel ei pea olema oma raamatupidajat. Saatke dokumendid meile ja tegelege oma tööga. Teenused paneme kokku teie ettevõtte suuruse järgi.",
+    "kaardid": [
+      {
+        "pealkiri": "Igakuine raamatupidamine",
+        "tekst": "Kirjendame ostu- ja müügiarved, pangatehingud ja kuludokumendid. Iga kuu lõpuks on ettevõtte numbrid korras ja te näete, kus seisate.",
+        "pilt": "raamatupidamine/teenus-raamatupidamine-markmik.webp"
+      },
+      {
+        "pealkiri": "Palgaarvestus ja deklaratsioonid",
+        "tekst": "Arvestame töötajate palgad, puhkusetasud ja nendelt makstavad maksud. Esitame Maksu- ja Tolliametile TSD ja käibedeklaratsiooni õigeks ajaks.",
+        "pilt": "raamatupidamine/teenus-palgad-kalkulaator.webp"
+      },
+      {
+        "pealkiri": "Majandusaasta aruanne",
+        "tekst": "Koostame majandusaasta aruande ja esitame selle äriregistrile. Teie jaoks jääb aruanne üle vaadata ja allkirjastada.",
+        "pilt": "raamatupidamine/teenus-aastaaruanne-kaustad.webp"
+      },
+      {
+        "pealkiri": "Maksualane nõustamine",
+        "tekst": "Kas võtta tööle esimene töötaja, maksta dividende või registreeruda käibemaksukohustuslaseks? Selgitame, mida otsus maksude mõttes tähendab, enne kui see on tehtud.",
+        "pilt": "raamatupidamine/teenus-noustamine-toolaud.webp"
+      }
+    ]
+  },
+  "meist": {
+    "pilt": "linnad/tallinn/tallinn-vanalinn-talveohtul.webp",
+    "pealkiri": "Tallinna kesklinnas alates 2009. aastast",
+    "tekst": "V.O.Tamm OÜ on kantud äriregistrisse 8. detsembril 2009. Põhitegevus on raamatupidamine ja maksualane nõustamine."
+  },
+  "koostoo": {
+    "pealkiri": "Alustamine on lihtne",
+    "arv": "16",
+    "arv_tekst": "aastat raamatupidamist Tallinnas",
+    "etapid": [
+      {
+        "pealkiri": "Helistage",
+        "tekst": "Rääkige, mis ettevõttega on tegu: kui palju on arveid, kas on töötajaid ja millal on järgmised tähtajad."
+      },
+      {
+        "pealkiri": "Lepime kokku",
+        "tekst": "Paneme paika teenused, hinna ja selle, kuidas dokumendid meieni jõuavad."
+      },
+      {
+        "pealkiri": "Edasi hoolitseme meie",
+        "tekst": "Peame raamatupidamist, esitame deklaratsioonid ja anname märku, kui teilt on midagi vaja."
+      }
+    ]
+  },
+  "kontakt": {
+    "pilt": "linnad/tallinn/tallinn-vanalinna-katused.webp",
+    "pealkiri": "Helistage, räägime läbi."
+  },
+  "kiri": {
+    "pakett": "01",
+    "kliendi_epost": "veebikask@gmail.com",
+    "muuja_epost": null,
+    "muuja_kaasaytlev": null
+  }
+}

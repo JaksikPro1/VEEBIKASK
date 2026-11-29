@@ -1,0 +1,22 @@
+[
+ {
+  "fail": "tallinn-vanalinn-talveohtul.webp",
+  "roll": "riba",
+  "alt": "Lumine Tallinna vanalinn talveõhtul linnulennult, keskel valgustatud Raekoja plats.",
+  "laius": 1800,
+  "korgus": 900,
+  "autor": "Dmitry Sumin",
+  "allikas": "https://unsplash.com/photos/an-aerial-view-of-a-snowy-city-at-night-6t91NtWXlco",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "tallinn-vanalinna-katused.webp",
+  "roll": "kontakt",
+  "alt": "Tallinna vanalinna punased katused ja Oleviste kirik päikeselisel päeval.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Alexander Van Steenberge",
+  "allikas": "https://unsplash.com/photos/panoramic-view-of-a-historic-european-city-with-spires-0a4IptP0EF4",
+  "litsents": "Unsplash License"
+ }
+]

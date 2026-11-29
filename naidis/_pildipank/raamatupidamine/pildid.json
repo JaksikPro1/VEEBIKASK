@@ -1,0 +1,52 @@
+[
+ {
+  "fail": "hero-raamatupidaja-laud-kalkulaator.webp",
+  "roll": "hero",
+  "alt": "Raamatupidaja käed töölaual: ühes käes pliiats märkmiku kohal, teises kalkulaator, taustal sülearvuti.",
+  "laius": 2000,
+  "korgus": 1334,
+  "autor": "Jakub Żerdzicki",
+  "allikas": "https://unsplash.com/photos/a-person-sitting-at-a-desk-with-a-calculator-and-a-notebook-LNnmSumlwO4",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-raamatupidamine-markmik.webp",
+  "roll": "teenus",
+  "alt": "Ruuduline märkmik ja pliiats valgel töölaual, taga kalkulaator ja pliiatsitops.",
+  "laius": 1400,
+  "korgus": 1050,
+  "autor": "Cht Gsml",
+  "allikas": "https://unsplash.com/photos/desk-with-calculator-notebook-pencil-and-plant-QfQW294I8sQ",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-palgad-kalkulaator.webp",
+  "roll": "teenus",
+  "alt": "Lauakalkulaator, prillid ja pliiatsitops heledal töölaual.",
+  "laius": 1400,
+  "korgus": 1050,
+  "autor": "Cht Gsml",
+  "allikas": "https://unsplash.com/photos/calculator-glasses-and-pens-on-a-white-desk-OZ1TJu60Or4",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-aastaaruanne-kaustad.webp",
+  "roll": "teenus",
+  "alt": "Virn valgeid dokumendikaustu valgel taustal.",
+  "laius": 1304,
+  "korgus": 978,
+  "autor": "Beatriz Pérez Moya",
+  "allikas": "https://unsplash.com/photos/a-stack-of-thick-folders-on-a-white-surface-XN4T2PVUUgk",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-noustamine-toolaud.webp",
+  "roll": "teenus",
+  "alt": "Kalkulaator paberitel töölaual, taustal sülearvuti ja klaviatuur.",
+  "laius": 1400,
+  "korgus": 1050,
+  "autor": "Jakub Żerdzicki",
+  "allikas": "https://unsplash.com/photos/a-calculator-sitting-on-top-of-a-table-next-to-a-laptop-8wLZi9OhsWU",
+  "litsents": "Unsplash License"
+ }
+]
