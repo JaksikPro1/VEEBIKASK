@@ -8,6 +8,9 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "preview_urls": false,
+  // SAATJA ja SAAJA on Cloudflare'i paneelis (Variables), RESEND_API_KEY on Secret.
+  // keep_vars hoiab paneelis lisatud muutujad alles iga GitHubi deploy järel.
+  "keep_vars": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
