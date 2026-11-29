@@ -383,7 +383,7 @@ def kiri(andmefail):
 Vaata näidist: {url}
 
 {nimi_pakett}: {hind} (ühekordne)
-Haldus: {haldus} aastas – sisaldab domeeni, majutust ja kuni neli väiksemat muudatust aastas. Teie ei pea tegelema arvete, uuenduste ega paroolidega.
+Haldus: {haldus} aastas (domeen, majutus ja kuni 4 väiksemat muudatust aastas)
 Hindadele käibemaksu ei lisandu.
 
 Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.
@@ -392,20 +392,17 @@ Lugupidamisega
 Jakob
 Veebikask OÜ
 +372 5693 8020 · veebikask.ee"""
-    F = "font-family:Arial,Helvetica,sans-serif;"
-    html_ = f"""<div style="{F}font-size:15px;line-height:1.6;color:#1a1f1d;max-width:560px">
-<p style="margin:0 0 14px">Tere!</p>
-<p style="margin:0 0 22px">{e(avalause)}</p>
-<p style="margin:0 0 26px"><a href="{url}" style="display:inline-block;background:#111111;color:#ffffff;text-decoration:none;font-weight:bold;padding:13px 24px;border-radius:6px">Vaata näidist&nbsp;&rarr;</a></p>
-<table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;margin:0 0 22px;{F}font-size:15px">
-<tr><td style="padding:12px 14px;background:#f3f5f4;border-bottom:1px solid #e1e5e3"><b>{nimi_pakett}</b></td><td style="padding:12px 14px;background:#f3f5f4;border-bottom:1px solid #e1e5e3;text-align:right;white-space:nowrap"><b>{hind}</b> ühekordne</td></tr>
-<tr><td style="padding:12px 14px;background:#f3f5f4"><b>Haldus</b><br><span style="color:#555">domeen, majutus ja kuni 4 väiksemat muudatust aastas – teie ei pea tegelema arvete, uuenduste ega paroolidega</span></td><td style="padding:12px 14px;background:#f3f5f4;text-align:right;white-space:nowrap;vertical-align:top"><b>{haldus}</b> aastas</td></tr>
-</table>
-<p style="margin:0 0 22px;color:#555;font-size:13px">Hindadele käibemaksu ei lisandu.</p>
-<p style="margin:0 0 22px">Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage <a href="tel:+37256938020" style="color:#1a1f1d">+372&nbsp;5693&nbsp;8020</a>.</p>
-<p style="margin:0">Lugupidamisega<br><b>Jakob</b><br>Veebikask OÜ<br><a href="tel:+37256938020" style="color:#1a1f1d;text-decoration:none">+372 5693 8020</a> · <a href="https://www.veebikask.ee" style="color:#1a1f1d">veebikask.ee</a></p>
-</div>"""
-    print(json.dumps({'to': k.get('kliendi_epost'), 'bcc': k.get('muuja_epost'), 'subject': subject,
+    # Lihtne kiri: ilma nupu, tabeli ja taustavärvita (Gmail eemaldab need ja nupp muutub nähtamatuks)
+    P = '<p style="margin:0 0 14px">'
+    html_ = (f'{P}Tere!</p>'
+             f'{P}{e(avalause)}</p>'
+             f'{P}Vaata näidist: <a href="{url}">{url}</a></p>'
+             f'{P}{e(nimi_pakett)}: <b>{hind}</b> (ühekordne)<br>'
+             f'Haldus: <b>{haldus}</b> aastas (domeen, majutus ja kuni 4 väiksemat muudatust aastas)<br>'
+             f'Hindadele käibemaksu ei lisandu.</p>'
+             f'{P}Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.</p>'
+             f'{P}Lugupidamisega<br>Jakob<br>Veebikask OÜ<br>+372 5693 8020 · veebikask.ee</p>')
+    print(json.dumps({'to': k.get('kliendi_epost'), 'bcc': None, 'subject': subject,
                       'html': html_, 'text': tekst}, ensure_ascii=False, indent=1))
 
 
