@@ -389,7 +389,7 @@ Hindadele käibemaksu ei lisandu.
 Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.
 
 Lugupidamisega
-Jakob
+Jakob Omberg
 Veebikask OÜ
 +372 5693 8020 · veebikask.ee"""
     # Lihtne kiri: ilma nupu, tabeli ja taustavärvita (Gmail eemaldab need ja nupp muutub nähtamatuks)
@@ -401,7 +401,7 @@ Veebikask OÜ
              f'Haldus: <b>{haldus}</b> aastas (domeen, majutus ja kuni 4 väiksemat muudatust aastas)<br>'
              f'Hindadele käibemaksu ei lisandu.</p>'
              f'{P}Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.</p>'
-             f'{P}Lugupidamisega<br>Jakob<br>Veebikask OÜ<br>+372 5693 8020 · veebikask.ee</p>')
+             f'{P}Lugupidamisega<br>Jakob Omberg<br>Veebikask OÜ<br>+372 5693 8020 · veebikask.ee</p>')
     print(json.dumps({'to': k.get('kliendi_epost'), 'bcc': None, 'subject': subject,
                       'html': html_, 'text': tekst}, ensure_ascii=False, indent=1))
 
