@@ -92,6 +92,7 @@ async function kontakt(request, env) {
   const tuup = puhasta(keha.tuup, 60) || '–';
   const vana = puhasta(keha.vana, 300) || '–';
   const pakett = puhasta(keha.pakett, 80) || '–';
+  const sooduskood = puhasta(keha.sooduskood, 60) || '–';
   const lisad = Array.isArray(keha.lisad)
     ? keha.lisad.map((x) => puhasta(x, 80)).filter(Boolean)
     : [];
@@ -114,6 +115,7 @@ async function kontakt(request, env) {
       ${rida('Tüüp', tuup)}
       ${rida('Vana leht', vana !== '–' ? `<a href="${vana}">${vana}</a>` : '–')}
       ${rida('Pakett', pakett)}
+      ${rida('Sooduskood', sooduskood)}
       ${rida('Lisad', lisad.length ? lisad.join(', ') : '–')}
     </table>
     <h3 style="color:#0c1b33;margin:26px 0 8px">Sõnum</h3>
@@ -131,6 +133,7 @@ Telefon: ${telefon}
 Tüüp: ${tuup}
 Vana leht: ${vana}
 Pakett: ${pakett}
+Sooduskood: ${sooduskood}
 Lisad: ${lisad.length ? lisad.join(', ') : '–'}
 
 Sõnum:
@@ -147,7 +150,7 @@ ${sonum}`;
         from: env.SAATJA,
         to: [env.SAAJA],
         reply_to: epost,
-        subject: `Hinnapäring – ${nimi}${firma !== '–' ? ' (' + firma + ')' : ''}`,
+        subject: `Hinnapäring – ${nimi}${firma !== '–' ? ' (' + firma + ')' : ''}${sooduskood !== '–' && !sooduskood.includes('ei kehti') ? ' – SOODUSKOOD' : ''}`,
         html,
         text: tekst
       })

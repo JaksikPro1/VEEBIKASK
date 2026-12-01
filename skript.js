@@ -108,6 +108,87 @@
     });
   });
 
+  /* ---------- sooduskood ---------- */
+  var KOODID = { 'JOULUD2026': 100 };   // kood -> soodustus eurodes
+  var koodVali = document.getElementById('sooduskood');
+  var koodNupp = document.getElementById('kood-nupp');
+  var koodTeade = document.getElementById('kood-teade');
+  var popup = document.getElementById('kood-popup');
+  var paketiVali = document.getElementById('pakett');
+  var aktiivneKood = '';
+  var paketiTekstid = [];
+  if (paketiVali) {
+    for (var i = 0; i < paketiVali.options.length; i++) paketiTekstid.push(paketiVali.options[i].text);
+  }
+
+  function normKood(v) { return String(v || '').trim().toUpperCase().replace(/\s+/g, ''); }
+
+  function uuendaPaketid(soodus) {
+    if (!paketiVali) return;
+    for (var i = 0; i < paketiVali.options.length; i++) {
+      var o = paketiVali.options[i];
+      o.text = paketiTekstid[i];
+      if (!soodus) continue;
+      o.text = o.text.replace(/alates (\d+) €/, function (_, h) {
+        return 'alates ' + (Number(h) - soodus) + ' € (koodiga, enne ' + h + ' €)';
+      });
+    }
+  }
+
+  function avaPopup() {
+    if (!popup) return;
+    popup.classList.remove('peidus');
+    document.body.style.overflow = 'hidden';
+    var ok = document.getElementById('kood-ok');
+    if (ok) ok.focus();
+  }
+  function suljePopup() {
+    if (!popup || popup.classList.contains('peidus')) return;
+    popup.classList.add('peidus');
+    document.body.style.overflow = '';
+    if (koodVali) koodVali.focus();
+  }
+
+  function kontrolliKoodi(naitaViga) {
+    var k = normKood(koodVali.value);
+    if (!k) {
+      aktiivneKood = '';
+      koodTeade.textContent = '';
+      koodTeade.className = 'kood-teade';
+      uuendaPaketid(0);
+      return;
+    }
+    if (KOODID[k]) {
+      if (aktiivneKood === k) return;
+      aktiivneKood = k;
+      koodVali.value = k;
+      koodTeade.textContent = '✓ Kood ' + k + ' kehtib: −' + KOODID[k] + ' € mõlemalt paketilt.';
+      koodTeade.className = 'kood-teade ok';
+      uuendaPaketid(KOODID[k]);
+      avaPopup();
+    } else {
+      aktiivneKood = '';
+      uuendaPaketid(0);
+      koodTeade.textContent = naitaViga ? 'Sellist sooduskoodi ei ole. Kontrolli, kas kirjutasid õigesti.' : '';
+      koodTeade.className = 'kood-teade' + (naitaViga ? ' viga' : '');
+    }
+  }
+
+  if (koodVali && koodNupp && koodTeade) {
+    koodNupp.addEventListener('click', function () { kontrolliKoodi(true); });
+    koodVali.addEventListener('input', function () { kontrolliKoodi(false); });
+    koodVali.addEventListener('blur', function () { if (normKood(koodVali.value)) kontrolliKoodi(true); });
+    koodVali.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); kontrolliKoodi(true); }
+    });
+  }
+  if (popup) {
+    document.getElementById('kood-ok').addEventListener('click', suljePopup);
+    document.getElementById('kood-sulge').addEventListener('click', suljePopup);
+    popup.addEventListener('click', function (e) { if (e.target === popup) suljePopup(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') suljePopup(); });
+  }
+
   var teade = document.getElementById('teade');
   var nupp = document.getElementById('saada');
 
@@ -134,6 +215,8 @@
       tuup: fd.get('tuup'),
       vana: fd.get('vana'),
       pakett: fd.get('pakett'),
+      sooduskood: aktiivneKood ? aktiivneKood + ' (−' + KOODID[aktiivneKood] + ' €)'
+        : (normKood(fd.get('sooduskood')) ? normKood(fd.get('sooduskood')) + ' (ei kehti)' : ''),
       lisad: fd.getAll('lisad'),
       sonum: fd.get('sonum'),
       veebisait: fd.get('veebisait'),  // meepott robotitele
@@ -154,6 +237,7 @@
         naita('Päring läks teele. Suunan sind edasi...', true);
         vorm.reset();
         vanaKast.classList.add('peidus');
+        if (koodVali) kontrolliKoodi(false);
         setTimeout(function () { window.location.href = '/aitah'; }, 700);
       })
       .catch(function (err) {
