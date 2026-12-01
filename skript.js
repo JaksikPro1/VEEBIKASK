@@ -113,7 +113,6 @@
   var koodVali = document.getElementById('sooduskood');
   var koodNupp = document.getElementById('kood-nupp');
   var koodTeade = document.getElementById('kood-teade');
-  var popup = document.getElementById('kood-popup');
   var paketiVali = document.getElementById('pakett');
   var aktiivneKood = '';
   var paketiTekstid = [];
@@ -135,20 +134,6 @@
     }
   }
 
-  function avaPopup() {
-    if (!popup) return;
-    popup.classList.remove('peidus');
-    document.body.style.overflow = 'hidden';
-    var ok = document.getElementById('kood-ok');
-    if (ok) ok.focus();
-  }
-  function suljePopup() {
-    if (!popup || popup.classList.contains('peidus')) return;
-    popup.classList.add('peidus');
-    document.body.style.overflow = '';
-    if (koodVali) koodVali.focus();
-  }
-
   function kontrolliKoodi(naitaViga) {
     var k = normKood(koodVali.value);
     if (!k) {
@@ -162,10 +147,9 @@
       if (aktiivneKood === k) return;
       aktiivneKood = k;
       koodVali.value = k;
-      koodTeade.textContent = '✓ Kood ' + k + ' kehtib: −' + KOODID[k] + ' € mõlemalt paketilt.';
+      koodTeade.textContent = '✓ Sooduskood kehtib! −' + KOODID[k] + ' € mõlemalt paketilt: üheleheline ' + (250 - KOODID[k]) + ' €, mitmeleheline ' + (500 - KOODID[k]) + ' €.';
       koodTeade.className = 'kood-teade ok';
       uuendaPaketid(KOODID[k]);
-      avaPopup();
     } else {
       aktiivneKood = '';
       uuendaPaketid(0);
@@ -181,12 +165,6 @@
     koodVali.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); kontrolliKoodi(true); }
     });
-  }
-  if (popup) {
-    document.getElementById('kood-ok').addEventListener('click', suljePopup);
-    document.getElementById('kood-sulge').addEventListener('click', suljePopup);
-    popup.addEventListener('click', function (e) { if (e.target === popup) suljePopup(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') suljePopup(); });
   }
 
   var teade = document.getElementById('teade');
