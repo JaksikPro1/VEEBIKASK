@@ -1,0 +1,52 @@
+[
+ {
+  "fail": "hero-u0jpgktmtwe.webp",
+  "roll": "hero",
+  "alt": "Katlaruum torude, kraanide ja manomeetritega.",
+  "laius": 1800,
+  "korgus": 1197,
+  "autor": "Immo Wegmann",
+  "allikas": "https://unsplash.com/photos/U0jpGKtMtWE",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-dvqdk8mtp2i.webp",
+  "roll": "teenus",
+  "alt": "Torule paigaldatud kraan ja ventiil.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Sebastian Morelli-Peyton",
+  "allikas": "https://unsplash.com/photos/DVqdk8MTp2I",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-4cnnh2kejhc.webp",
+  "roll": "teenus",
+  "alt": "Metalltorud ja ventiilid telliskiviseinal.",
+  "laius": 1400,
+  "korgus": 1050,
+  "autor": "Compagnons",
+  "allikas": "https://unsplash.com/photos/4CNNH2KEjhc",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "riba-9axfjanysb8.webp",
+  "roll": "riba",
+  "alt": "Tumedad torud seinal.",
+  "laius": 1800,
+  "korgus": 1430,
+  "autor": "T K",
+  "allikas": "https://unsplash.com/photos/9AxFJaNySB8",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "kontakt-usfido13ois.webp",
+  "roll": "kontakt",
+  "alt": "Hallid torud korrapärases reas seinal.",
+  "laius": 1400,
+  "korgus": 927,
+  "autor": "Roger Starnes Sr",
+  "allikas": "https://unsplash.com/photos/uSfiDo13ois",
+  "litsents": "Unsplash License"
+ }
+]

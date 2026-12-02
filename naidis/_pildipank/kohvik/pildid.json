@@ -1,0 +1,52 @@
+[
+ {
+  "fail": "hero-4h9ffh6aawi.webp",
+  "roll": "hero",
+  "alt": "Laud paljude toidutaldrikute ja kohviga.",
+  "laius": 1530,
+  "korgus": 1093,
+  "autor": "Caramel",
+  "allikas": "https://unsplash.com/photos/4h9Ffh6aawI",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-er1royouxo8.webp",
+  "roll": "teenus",
+  "alt": "Kohv, sõõrikud ja küpsetised laual.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Jojo Yuen",
+  "allikas": "https://unsplash.com/photos/er1RoYoUXO8",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-iy63wbaybhq.webp",
+  "roll": "teenus",
+  "alt": "Võileivad ja friikartulid puidust kandikul.",
+  "laius": 1400,
+  "korgus": 1017,
+  "autor": "Mustafa Fatemi",
+  "allikas": "https://unsplash.com/photos/Iy63wBayBhQ",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "riba-yr9l-xqpdl0.webp",
+  "roll": "riba",
+  "alt": "Kohvikusaal ümarate puitlaudade ja nahkpingiga.",
+  "laius": 1800,
+  "korgus": 1206,
+  "autor": "99.films",
+  "allikas": "https://unsplash.com/photos/yr9l_xQPDL0",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "kontakt-gon7dkccwkg.webp",
+  "roll": "kontakt",
+  "alt": "Kaks kruusi kohvi ja koogike puidust alusel.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Nathan Dumlao",
+  "allikas": "https://unsplash.com/photos/gOn7dKcCWKg",
+  "litsents": "Unsplash License"
+ }
+]

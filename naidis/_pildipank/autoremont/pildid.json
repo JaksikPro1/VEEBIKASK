@@ -1,0 +1,72 @@
+[
+ {
+  "fail": "hero-keohaxrx4zg.webp",
+  "roll": "hero",
+  "alt": "Autotöökoda punaste tõstukitega.",
+  "laius": 1800,
+  "korgus": 1200,
+  "autor": "Mustafa Sheikhmouss",
+  "allikas": "https://unsplash.com/photos/kEOhAXRX4zg",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-nwsgkwye9cm.webp",
+  "roll": "teenus",
+  "alt": "Mehaaniku käed auto väljalasketoru kinnituse juures.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Martin Fennema",
+  "allikas": "https://unsplash.com/photos/nwSGKWYE9cM",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-vs2shmnei2e.webp",
+  "roll": "teenus",
+  "alt": "Auto piduriketas ja pidurisadul remondi ajal.",
+  "laius": 1400,
+  "korgus": 935,
+  "autor": "Erik Mclean",
+  "allikas": "https://unsplash.com/photos/vS2shmNei2E",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-tleui4oaqmq.webp",
+  "roll": "teenus",
+  "alt": "Rehvimuster lähivaates.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Yvette S",
+  "allikas": "https://unsplash.com/photos/tLEUi4OaQmQ",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-ept-zetokm8.webp",
+  "roll": "teenus",
+  "alt": "Auto veermik ja pidurid eemaldatud rattaga.",
+  "laius": 1400,
+  "korgus": 935,
+  "autor": "Erik Mclean",
+  "allikas": "https://unsplash.com/photos/EpT-ZetoKm8",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "riba-7m3afdvbspo.webp",
+  "roll": "riba",
+  "alt": "Rehv ja velg tumedal taustal.",
+  "laius": 1800,
+  "korgus": 1200,
+  "autor": "Nazim Zafri",
+  "allikas": "https://unsplash.com/photos/7M3aFdvbSpo",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "kontakt-9e-ssiz4jb4.webp",
+  "roll": "kontakt",
+  "alt": "Maastikurehv ja tume velg.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Mason Jones",
+  "allikas": "https://unsplash.com/photos/9e_ssIz4jB4",
+  "litsents": "Unsplash License"
+ }
+]

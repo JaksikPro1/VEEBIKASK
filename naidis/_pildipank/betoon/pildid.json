@@ -1,0 +1,22 @@
+[
+ {
+  "fail": "hero-04rz7r1fkhy.webp",
+  "roll": "hero",
+  "alt": "Ehitaja töötamas betoonkonstruktsiooni peal armatuurvarraste vahel.",
+  "laius": 1800,
+  "korgus": 1200,
+  "autor": "Ivan Henao",
+  "allikas": "https://unsplash.com/photos/04rZ7R1fKhY",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-7bzbyafvtyg.webp",
+  "roll": "teenus",
+  "alt": "Betoonvalu ehitusplatsil ülaltvaates.",
+  "laius": 1400,
+  "korgus": 925,
+  "autor": "Ricardo Gomez Angel",
+  "allikas": "https://unsplash.com/photos/7bzbyafVTYg",
+  "litsents": "Unsplash License"
+ }
+]

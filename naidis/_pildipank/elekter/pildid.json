@@ -1,0 +1,72 @@
+[
+ {
+  "fail": "hero-pkhf7buwbtk.webp",
+  "roll": "hero",
+  "alt": "Elektriku kinnastes käed mõõtmas elektrikilbis.",
+  "laius": 1800,
+  "korgus": 1350,
+  "autor": "Toolmash Expo",
+  "allikas": "https://unsplash.com/photos/PkHf7BUWbtk",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-oj1zw-pni4k.webp",
+  "roll": "teenus",
+  "alt": "Kaitselülitid ja juhtmed elektrikilbis.",
+  "laius": 1400,
+  "korgus": 1050,
+  "autor": "Mark Kats",
+  "allikas": "https://unsplash.com/photos/oj1zW_PNI4k",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-nlbj2i0lnr4.webp",
+  "roll": "teenus",
+  "alt": "Mõõteriist, juhtmed ja tööriistad põrandal.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Hobi industri",
+  "allikas": "https://unsplash.com/photos/NLBJ2I0lNr4",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-47jo5y8nsyo.webp",
+  "roll": "teenus",
+  "alt": "Juhtmed ühendatud jaotuskilbis.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "mostafa mahmoudi",
+  "allikas": "https://unsplash.com/photos/47jO5Y8nsYo",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-xbwhrt87mq0.webp",
+  "roll": "teenus",
+  "alt": "Valgustatud sissepääsuga maja õhtuhämaruses.",
+  "laius": 1400,
+  "korgus": 934,
+  "autor": "Brian Babb",
+  "allikas": "https://unsplash.com/photos/XbwHrt87mQ0",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "riba-tivptycg-3e.webp",
+  "roll": "riba",
+  "alt": "Valgustatud akendega puitmaja õhtul.",
+  "laius": 1800,
+  "korgus": 1200,
+  "autor": "vu anh",
+  "allikas": "https://unsplash.com/photos/TiVPTYCG_3E",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "kontakt-4vioyq9nn9y.webp",
+  "roll": "kontakt",
+  "alt": "Moodne maja õhtuse valgustusega.",
+  "laius": 1400,
+  "korgus": 1089,
+  "autor": "Arthur BAUDRY",
+  "allikas": "https://unsplash.com/photos/4vioYQ9Nn9Y",
+  "litsents": "Unsplash License"
+ }
+]

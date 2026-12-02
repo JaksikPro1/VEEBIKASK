@@ -1,0 +1,52 @@
+[
+ {
+  "fail": "hero-c-5-qe5kbyk.webp",
+  "roll": "hero",
+  "alt": "Hooldatud muru päikesevalguses.",
+  "laius": 1800,
+  "korgus": 1013,
+  "autor": "Petar Tonchev",
+  "allikas": "https://unsplash.com/photos/c-5-QE5kBYk",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-yhxorhgrqqc.webp",
+  "roll": "teenus",
+  "alt": "Muruniiduk niitmas rohtu.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Carl Tronders",
+  "allikas": "https://unsplash.com/photos/YhxOrHGrQQc",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-bsld7gjqwji.webp",
+  "roll": "teenus",
+  "alt": "Haljasala hooldus hekiistutuse juures.",
+  "laius": 1400,
+  "korgus": 654,
+  "autor": "Michael Smith",
+  "allikas": "https://unsplash.com/photos/bsld7GjQwjI",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "riba-zxh4y7bru3y.webp",
+  "roll": "riba",
+  "alt": "Niidetud muru puude vahel.",
+  "laius": 1300,
+  "korgus": 975,
+  "autor": "MV Vacation",
+  "allikas": "https://unsplash.com/photos/zXH4Y7bRu3Y",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "kontakt-8vbpyptgo90.webp",
+  "roll": "kontakt",
+  "alt": "Roheline muruniiduk murul.",
+  "laius": 1400,
+  "korgus": 927,
+  "autor": "Daniel Watson",
+  "allikas": "https://unsplash.com/photos/8vBpYpTGo90",
+  "litsents": "Unsplash License"
+ }
+]

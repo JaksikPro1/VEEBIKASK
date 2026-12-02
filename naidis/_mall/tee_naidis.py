@@ -332,6 +332,10 @@ def tee(andmefail, uuenda=False):
 </body>
 </html>
 '''
+    if d.get('teenused_nimi'):
+        leht = leht.replace('>Teenused</a>', f">{e(d['teenused_nimi'])}</a>").replace('<p class="silt">Teenused</p>', f'<p class="silt">{e(d["teenused_nimi"])}</p>')
+    if d.get('mitmeleheline'):
+        leht = mitmeleht(d, leht, sihtkaust, P, pilt)
     open(os.path.join(sihtkaust, 'index.html'), 'w', encoding='utf-8').write(leht)
 
     rida = ['# Piltide allikad', '', '| Fail | Autor | Allikas | Litsents |', '| --- | --- | --- | --- |']
@@ -359,6 +363,45 @@ def tee(andmefail, uuenda=False):
     print('Kontroll: kõik korras.')
 
 
+# ---------- mitmeleheline (500 EUR pakett) ----------
+def mitmeleht(d, leht, sihtkaust, P, pilt):
+    """Jagab ühelehelise lehe neljaks: avaleht, teenused, meist, kontakt. Tagastab avalehe."""
+    def koht(m):
+        return leht.index(m)
+    i_main, i_t, i_m, i_k, i_l = (koht('<main id="sisu">'), koht('<section class="teenused"'), koht('<section class="meist"'),
+                                  koht('<section class="kontakt"'), koht('</main>'))
+    nimed = {'teenused': d.get('teenused_nimi', 'Teenused'), 'meist': 'Meist', 'kontakt': 'Kontakt'}
+    pea, jalg = leht[:i_main] + '<main id="sisu">\n\n  ', leht[i_l:]
+    for k in nimed:
+        pea = pea.replace(f'href="#{k}"', f'href="{P}/{k}"'); jalg = jalg.replace(f'href="#{k}"', f'href="{P}/{k}"')
+    hero, teen, meist, kont = leht[i_main + 16:i_t].strip() + '\n\n  ', leht[i_t:i_m], leht[i_m:i_k], leht[i_k:i_l]
+    css = os.path.join(sihtkaust, 'stiil.css')
+    open(css, 'a', encoding='utf-8').write('\n.hero--ala { min-height: 56vh; }\n.lisa { padding: clamp(3.5rem, 8vw, 6rem) 0; }\n.lisa__plokk { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.6fr); gap: 1rem 3rem; padding: 2rem 0; border-top: 1px solid var(--joon); }\n@media (max-width: 760px) { .lisa__plokk { grid-template-columns: 1fr; } }\n')
+    lk = d['lehed']
+
+    def alahero(k):
+        a = lk[k]; im = pilt(a['pilt'], None, True)
+        return (f'<section class="hero hero--ala" aria-labelledby="hero-pealkiri">\n'
+                f'    <img class="hero__pilt" src="{im["vaike"] or im["src"]}" width="{im["w"]}" height="{im["h"]}" fetchpriority="high" alt="{e(im["alt"])}">\n'
+                f'    <div class="hero__sisu konteiner"><p class="silt silt--hele">{e(nimed[k])}</p><h1 id="hero-pealkiri">{e(a["pealkiri"])}</h1>'
+                f'<p class="hero__tekst">{e(a["tekst"])}</p></div>\n  </section>\n\n  ')
+
+    def plokid(read):
+        sisu = ''.join(f'<div class="lisa__plokk ilmu"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in read)
+        return f'<section class="lisa"><div class="konteiner">{sisu}</div></section>\n\n  '
+
+    sisud = {'teenused': alahero('teenused') + plokid(lk['teenused']['plokid']) + teen,
+             'meist': alahero('meist') + plokid(lk['meist']['plokid']) + meist,
+             'kontakt': alahero('kontakt') + plokid(lk['kontakt']['plokid']) + kont}
+    for k, sisu in sisud.items():
+        h = pea + sisu + jalg
+        h = re.sub(r'<title>.*?</title>', f'<title>{e(nimed[k])} – {e(d["nimi"])}</title>', h, count=1)
+        h = re.sub(r'<link rel="preload" as="image"[^>]*>\n', '', h)
+        os.makedirs(os.path.join(sihtkaust, k))
+        open(os.path.join(sihtkaust, k, 'index.html'), 'w', encoding='utf-8').write(h)
+    return pea + hero + teen + kont + jalg
+
+
 # ---------- e-kiri ----------
 PAKETID = {
     '01': ('Üheleheline koduleht', '250 €', '75 €'),
@@ -372,38 +415,51 @@ def kiri(andmefail):
     pakett = k.get('pakett', '01')
     nimi_pakett, hind, haldus = PAKETID[pakett]
     url = 'https://www.veebikask.ee/naidis/' + d['slug']
-    muuja = k.get('muuja_kaasaytlev')  # nt "Angelikaga"; tühi = Jakob ise
-    avalause = (f'Aitäh, et leidsite aega rääkida meie kolleegi {muuja}. Nagu lubatud, tegime teie ettevõttele tasuta kodulehe näidise.'
-                if muuja else 'Nagu kõnes rääkisime, tegime teie ettevõttele tasuta kodulehe näidise.')
-    subject = f"{d['nimi']} – teie kodulehe näidis on valmis"
-    tekst = f"""Tere!
-
-{avalause}
-
-Vaata näidist: {url}
-
-{nimi_pakett}: {hind} (ühekordne)
-Haldus: {haldus} aastas (domeen, majutus ja kuni 4 väiksemat muudatust aastas)
-Hindadele käibemaksu ei lisandu.
-
-Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.
-
-Lugupidamisega
-Jakob Omberg
-Veebikask OÜ
-+372 5693 8020 · veebikask.ee"""
+    nimi = d['nimi']
+    if k.get('keel') == 'ru':
+        pakett_ru = 'Одностраничный сайт' if pakett == '01' else 'Многостраничный сайт'
+        subject = 'Вчерашний звонок – образец вашего сайта'
+        tervitus = 'Здравствуйте!'
+        avalause = k.get('avalause') or f'Спасибо, что вчера уделили время разговору с нами. Мы бесплатно сделали образец сайта для {nimi}. Образец составлен на эстонском языке.'
+        link_tekst = f'Посмотреть образец сайта {nimi}'
+        miks_pealkiri = 'Почему Veebikask:'
+        miks = [f'Выгодная цена: {hind} один раз, без ежемесячной платы.',
+                'Вам ничего не нужно делать самим. Тексты, фотографии и всё остальное делаем мы.',
+                'Образец уже готов, поэтому вы видите, что получите, ещё до покупки.',
+                'Сайт будет готов быстро.']
+        hinnad = [f'{pakett_ru}: {hind} (разовый платёж)',
+                  f'Обслуживание в первый год бесплатно (домен, хостинг и до 4 небольших изменений). Далее {haldus} в год.',
+                  'Налог с оборота к ценам не добавляется.']
+        lopp = 'Если хотите заказать сайт или что-то изменить, ответьте на это письмо или позвоните: +372 5693 8020.'
+        allkiri = 'С уважением'
+    else:
+        subject = 'Kõne eile – teie kodulehe näidis'
+        tervitus = 'Tere!'
+        avalause = k.get('avalause') or f'Aitäh, et leidsite eile aega meiega rääkida. Tegime ettevõttele {nimi} tasuta kodulehe näidise.'
+        link_tekst = f'Vaata {nimi} kodulehe näidist'
+        miks_pealkiri = 'Miks valida Veebikask:'
+        miks = [f'Soodne hind: {hind} ühe korra, ilma kuutasuta.',
+                'Teil ei ole vaja ise midagi teha. Teksti, pildid ja kõik muu teeme meie.',
+                'Näidis on juba valmis, nii näete enne ostmist, mida saate.',
+                'Leht saab kiiresti valmis.']
+        hinnad = [f'{nimi_pakett}: {hind} (ühekordne)',
+                  f'Esimese aasta haldus on tasuta (domeen, majutus ja kuni 4 väiksemat muudatust). Edasi {haldus} aastas.',
+                  'Hindadele käibemaksu ei lisandu.']
+        lopp = 'Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.'
+        allkiri = 'Lugupidamisega'
+    lisa = [k['lisa']] if k.get('lisa') else []
+    jalus = [allkiri, 'Jakob Omberg', 'Veebikask OÜ', '+372 5693 8020 · veebikask.ee']
+    tekst = '\n\n'.join([tervitus, avalause, f'{link_tekst}: {url}',
+                          '\n'.join([miks_pealkiri] + ['- ' + m for m in miks]), *lisa,
+                          '\n'.join(hinnad), lopp, '\n'.join(jalus)])
     # Lihtne kiri: ilma nupu, tabeli ja taustavärvita (Gmail eemaldab need ja nupp muutub nähtamatuks)
     P = '<p style="margin:0 0 14px">'
-    html_ = (f'{P}Tere!</p>'
-             f'{P}{e(avalause)}</p>'
-             f'{P}Vaata näidist: <a href="{url}">{url}</a></p>'
-             f'{P}{e(nimi_pakett)}: <b>{hind}</b> (ühekordne)<br>'
-             f'Haldus: <b>{haldus}</b> aastas (domeen, majutus ja kuni 4 väiksemat muudatust aastas)<br>'
-             f'Hindadele käibemaksu ei lisandu.</p>'
-             f'{P}Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.</p>'
-             f'{P}Lugupidamisega<br>Jakob Omberg<br>Veebikask OÜ<br>+372 5693 8020 · veebikask.ee</p>')
+    html_ = ''.join(P + x + '</p>' for x in [
+        e(tervitus), e(avalause), f'<a href="{url}"><b>{e(link_tekst)}</b></a>',
+        '<br>'.join([f'<b>{e(miks_pealkiri)}</b>'] + ['• ' + e(m) for m in miks]),
+        *[e(x) for x in lisa], '<br>'.join(e(x) for x in hinnad), e(lopp), '<br>'.join(e(x) for x in jalus)])
     print(json.dumps({'to': k.get('kliendi_epost'), 'bcc': None, 'subject': subject,
-                      'html': html_, 'text': tekst}, ensure_ascii=False, indent=1))
+                      'html': html_, 'text': tekst}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
