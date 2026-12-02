@@ -48,5 +48,45 @@
   "autor": "Daniel Watson",
   "allikas": "https://unsplash.com/photos/8vBpYpTGo90",
   "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-m3zambybmrq.webp",
+  "roll": "teenus",
+  "alt": "Kollane väikelaadur lund lükkamas.",
+  "laius": 1400,
+  "korgus": 789,
+  "autor": "Zahraa Hassan",
+  "allikas": "https://unsplash.com/photos/M3ZAMByBMrQ",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-epf3x36abco.webp",
+  "roll": "teenus",
+  "alt": "Kokku riisutud sügislehed kõnniteel.",
+  "laius": 1400,
+  "korgus": 934,
+  "autor": "Wendell Shinn",
+  "allikas": "https://unsplash.com/photos/ePf3x36abCo",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-jb-qheehcwi.webp",
+  "roll": "teenus",
+  "alt": "Hekilõikur pügatud põõsa kohal.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Peter Beukema",
+  "allikas": "https://unsplash.com/photos/JB-QHEehcwI",
+  "litsents": "Unsplash License"
+ },
+ {
+  "fail": "teenus-g0h2tjw3wm0.webp",
+  "roll": "teenus",
+  "alt": "Pügatud hekk kõnnitee ääres.",
+  "laius": 1400,
+  "korgus": 933,
+  "autor": "Haberdoedas II",
+  "allikas": "https://unsplash.com/photos/G0H2TJW3wm0",
+  "litsents": "Unsplash License"
  }
 ]
