@@ -409,59 +409,79 @@ PAKETID = {
 }
 
 
+def kontrolli_kirja(html_, tekst, url):
+    """Katkestab, kui kirjas on Google'i ümbersuunamine või vale link (nt Gmaili vaatest kopeeritud HTML)."""
+    if 'google.com/url' in (html_ + tekst).lower():
+        viga('kirjas on google.com/url ümbersuunamine – mustandit ei tehta, link peab olema ' + url)
+    valed = [h for h in re.findall(r'href\s*=\s*["\']([^"\']*)', html_) if h != url]
+    if valed:
+        viga('kirjas on vale link ' + ', '.join(valed) + ' – lubatud ainult ' + url)
+
+
 def kiri(andmefail):
+    """Kliendikiri Jakobi parandatud Riia Kohviku mustandi (02.12.2026) järgi.
+    Ajasõna ('eile', 'täna') ei kasutata. Link on nähtav aadress ise.
+    Allkirja ei kirjutata (Gmail lisab selle ise). Link on alati otse
+    https://www.veebikask.ee/naidis/<slug>, mitte kunagi google.com/url ümbersuunamine.
+    NB (katsetatud 02.12.2026): Gmaili connector (create_draft, update_draft, send_message)
+    mähib IGA veebiaadressi ise google.com/url sisse, ka lihttekstis. Siinne kontroll seda
+    ei näe: pärast mustandi tegemist tuleb link Gmailis üle kontrollida / käsitsi asendada."""
     d = json.load(open(andmefail, encoding='utf-8'))
     k = d.get('kiri', {})
     pakett = k.get('pakett', '01')
     nimi_pakett, hind, haldus = PAKETID[pakett]
+    hind = k.get('hind') or hind          # erihind, nt '250 €' mitmelehelisele
+    haldus = k.get('haldus') or haldus    # erihaldus alates 2. aastast, nt '50 €'
     url = 'https://www.veebikask.ee/naidis/' + d['slug']
     nimi = d['nimi']
     if k.get('keel') == 'ru':
         pakett_ru = 'Одностраничный сайт' if pakett == '01' else 'Многостраничный сайт'
-        subject = 'Вчерашний звонок – образец вашего сайта'
+        subject = 'Звонок – мы сделали для вас образец сайта'
         tervitus = 'Здравствуйте!'
-        avalause = k.get('avalause') or f'Спасибо, что вчера уделили время разговору с нами. Мы бесплатно сделали образец сайта для {nimi}.'
+        avalause = k.get('avalause') or f'Спасибо, что нашли время поговорить с нами. Мы бесплатно сделали образец сайта для {nimi}.'
         if k.get('vene_leht'):  # leht tehtud lisa_vene.py-ga
             avalause += ' Сайт открывается на русском языке, и его можно переключить на эстонский.'
-        link_tekst = f'Посмотреть образец сайта {nimi}'
-        miks_pealkiri = 'Почему Veebikask:'
+        link_algus = 'Посмотреть можно здесь: '
+        miks_pealkiri = 'Почему стоит выбрать Veebikask:'
         miks = [f'Выгодная цена: {hind} один раз, без ежемесячной платы.',
                 'Вам ничего не нужно делать самим. Тексты, фотографии и всё остальное делаем мы.',
                 'Образец уже готов, поэтому вы видите, что получите, ещё до покупки.',
                 'Сайт будет готов быстро.']
-        hinnad = [f'{pakett_ru}: {hind} (разовый платёж)',
-                  f'Обслуживание в первый год бесплатно (домен, хостинг и до 4 небольших изменений). Далее {haldus} в год.',
-                  'Налог с оборота к ценам не добавляется.']
+        hinnarida = f'{pakett_ru}: {hind} (разовый платёж)'
+        tasuta = 'Обслуживание в первый год бесплатно'
+        tasuta_lisa = f' (домен, хостинг и до 4 небольших изменений). Далее {haldus} в год.'
+        kaibemaks = 'Налог с оборота к ценам не добавляется.'
         lopp = 'Если хотите заказать сайт или что-то изменить, ответьте на это письмо или позвоните: +372 5693 8020.'
-        allkiri = 'С уважением'
     else:
-        subject = 'Kõne eile – teie kodulehe näidis'
+        subject = 'Kõne – tegime Teile kodulehe näidise'
         tervitus = 'Tere!'
-        avalause = k.get('avalause') or f'Aitäh, et leidsite eile aega meiega rääkida. Tegime ettevõttele {nimi} tasuta kodulehe näidise.'
-        link_tekst = f'Vaata {nimi} kodulehe näidist'
+        avalause = k.get('avalause') or f'Aitäh, et leidsite aega meiega rääkida. Tegime ettevõttele {nimi} tasuta kodulehe näidise.'
+        link_algus = 'Saate vaadata siit: '
         miks_pealkiri = 'Miks valida Veebikask:'
         miks = [f'Soodne hind: {hind} ühe korra, ilma kuutasuta.',
                 'Teil ei ole vaja ise midagi teha. Teksti, pildid ja kõik muu teeme meie.',
                 'Näidis on juba valmis, nii näete enne ostmist, mida saate.',
                 'Leht saab kiiresti valmis.']
-        hinnad = [f'{nimi_pakett}: {hind} (ühekordne)',
-                  f'Esimese aasta haldus on tasuta (domeen, majutus ja kuni 4 väiksemat muudatust). Edasi {haldus} aastas.',
-                  'Hindadele käibemaksu ei lisandu.']
+        hinnarida = f'{nimi_pakett}: {hind} (ühekordne)'
+        tasuta = 'Esimese aasta haldus on tasuta'
+        tasuta_lisa = f' (domeen, majutus ja kuni 4 väiksemat muudatust). Edasi {haldus} aastas.'
+        kaibemaks = 'Hindadele käibemaksu ei lisandu.'
         lopp = 'Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.'
-        allkiri = 'Lugupidamisega'
     lisa = [k['lisa']] if k.get('lisa') else []
-    jalus = [allkiri, 'Jakob Omberg', 'Veebikask OÜ', '+372 5693 8020 · veebikask.ee']
-    tekst = '\n\n'.join([tervitus, avalause, f'{link_tekst}: {url}',
-                          '\n'.join([miks_pealkiri] + ['- ' + m for m in miks]), *lisa,
-                          '\n'.join(hinnad), lopp, '\n'.join(jalus)])
+    tekst = '\n\n'.join([tervitus, avalause, f'{link_algus}{url}',
+                          '\n'.join([miks_pealkiri] + ['• ' + m for m in miks]), *lisa,
+                          '\n'.join([hinnarida, tasuta + tasuta_lisa, kaibemaks]), lopp])
     # Lihtne kiri: ilma nupu, tabeli ja taustavärvita (Gmail eemaldab need ja nupp muutub nähtamatuks)
-    P = '<p style="margin:0 0 14px">'
+    P = '<p>'
     html_ = ''.join(P + x + '</p>' for x in [
-        e(tervitus), e(avalause), f'<a href="{url}"><b>{e(link_tekst)}</b></a>',
+        e(tervitus), e(avalause), f'{e(link_algus)}<a href="{url}">{url}</a>.',
         '<br>'.join([f'<b>{e(miks_pealkiri)}</b>'] + ['• ' + e(m) for m in miks]),
-        *[e(x) for x in lisa], '<br>'.join(e(x) for x in hinnad), e(lopp), '<br>'.join(e(x) for x in jalus)])
+        *[e(x) for x in lisa],
+        '<br>'.join([e(hinnarida), f'<b>{e(tasuta)}</b>{e(tasuta_lisa)}', e(kaibemaks)]),
+        e(lopp)])
+    kontrolli_kirja(html_, tekst, url)
     print(json.dumps({'to': k.get('kliendi_epost'), 'bcc': None, 'subject': subject,
-                      'html': html_, 'text': tekst}, ensure_ascii=False))
+                      'includeSignature': True, 'html': html_, 'text': tekst}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
