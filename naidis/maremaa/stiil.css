@@ -1,0 +1,301 @@
+/* Maremaa OÜ – näidis (Veebikask OÜ), tehtud Veebikask malli järgi.
+   Suund: rahulik ja kindel. Must, valge ja üks brändivärv (--brand).
+   Täisekraani foto, suur kiri, palju õhku. */
+
+@font-face {
+  font-family: "Inter Tight"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("/naidis/maremaa/fondid/intertight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Tight"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url("/naidis/maremaa/fondid/intertight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --must: #0f1513;
+  --must-2: #18201d;
+  --valge: #ffffff;
+  --hall: #f2f4f3;
+  --tekst: #0f1513;
+  --tekst-2: #48524d;       /* valgel 8.1:1 */
+  --joon: #dde2df;
+  --brand: #8c3a14;
+  --brand-tume: #692c0f;
+  --brand-hele: #cba695;
+  --pais-k: 76px;
+  --serv: clamp(1.25rem, 4vw, 3.5rem);
+  --vahe: clamp(5.5rem, 10vw, 10rem);
+  --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6;
+  color: var(--tekst); background: var(--valge);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+section[id] { scroll-margin-top: var(--pais-k); }
+
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+.hero :focus-visible, .riba :focus-visible, .koostoo :focus-visible, .kontakt :focus-visible,
+.jalus :focus-visible, .naidisriba :focus-visible, .pais:not(.pais--tahke) :focus-visible { outline-color: #fff; }
+
+.peidetud { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vahele { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--must); color: #fff; padding: .75rem 1rem; text-decoration: none; }
+.vahele:focus { top: 1rem; }
+
+.konteiner { width: 100%; max-width: 1440px; margin: 0 auto; padding-inline: var(--serv); }
+
+.silt {
+  font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 1.5rem;
+}
+.silt--hele { color: rgba(255,255,255,.82); }
+
+/* ---------- Nupud ---------- */
+.nupud { display: flex; flex-wrap: wrap; gap: .75rem; }
+.nupp {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem;
+  padding: 0 1.75rem; border-radius: 999px; font-weight: 600; font-size: 1rem; text-decoration: none;
+  transition: background-color .25s, color .25s, border-color .25s, transform .25s;
+}
+.nupp--brand { background: var(--brand); color: #fff; }
+.nupp--brand:hover { background: var(--brand-tume); }
+.nupp--kontuur { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
+.nupp--kontuur:hover { background: #fff; color: var(--must); border-color: #fff; }
+
+/* ---------- Päis ---------- */
+.pais {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--pais-k); color: #fff;
+  transition: background-color .35s, color .35s, box-shadow .35s;
+}
+.pais::before {
+  content: ""; position: absolute; inset: 0 0 -40px 0; pointer-events: none; z-index: -1;
+  background: linear-gradient(rgba(10,14,12,.55), rgba(10,14,12,0));
+  transition: opacity .35s;
+}
+.pais--tahke { background: rgba(255,255,255,.97); color: var(--tekst); box-shadow: 0 1px 0 var(--joon); }
+.pais--tahke::before { opacity: 0; }
+.pais__sisu {
+  height: 100%; max-width: 1440px; margin: 0 auto; padding-inline: var(--serv);
+  display: flex; align-items: center; gap: 2rem;
+}
+.logo { display: flex; flex-direction: column; text-decoration: none; line-height: 1; margin-right: auto; }
+.logo__nimi { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.035em; }
+.logo__ala { font-size: .625rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin-top: .35rem; opacity: .8; }
+
+.menuu { display: flex; gap: 2.25rem; }
+.menuu a { text-decoration: none; font-weight: 500; font-size: .9375rem; padding: .5rem 0; position: relative; }
+.menuu a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .2rem; height: 1.5px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .3s;
+}
+.menuu a:hover::after { transform: scaleX(1); }
+
+.pais__tegevus { display: flex; align-items: center; gap: .75rem; }
+.pais__telefon {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 1.25rem;
+  border-radius: 999px; border: 1.5px solid rgba(255,255,255,.6); text-decoration: none;
+  font-weight: 600; font-size: .9375rem; white-space: nowrap; transition: background-color .25s, color .25s, border-color .25s;
+}
+.pais__telefon:hover { background: #fff; color: var(--must); border-color: #fff; }
+.pais--tahke .pais__telefon { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pais--tahke .pais__telefon:hover { background: var(--brand-tume); }
+.pais__telefon-silt { font-weight: 500; opacity: .85; }
+
+.menuu-nupp {
+  display: none; width: 2.75rem; height: 2.75rem; border: 0; padding: 0; background: transparent;
+  color: inherit; cursor: pointer; align-items: center; justify-content: center;
+}
+.menuu-nupp__jooned, .menuu-nupp__jooned::before, .menuu-nupp__jooned::after {
+  display: block; width: 22px; height: 2px; background: currentColor; transition: transform .3s, opacity .3s;
+}
+.menuu-nupp__jooned { position: relative; }
+.menuu-nupp__jooned::before, .menuu-nupp__jooned::after { content: ""; position: absolute; left: 0; }
+.menuu-nupp__jooned::before { top: -7px; }
+.menuu-nupp__jooned::after { top: 7px; }
+.menuu-nupp[aria-expanded="true"] .menuu-nupp__jooned { background: transparent; }
+.menuu-nupp[aria-expanded="true"] .menuu-nupp__jooned::before { transform: translateY(7px) rotate(45deg); }
+.menuu-nupp[aria-expanded="true"] .menuu-nupp__jooned::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end;
+  color: #fff; background: var(--must); overflow: hidden; isolation: isolate;
+}
+.hero__pilt {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%;
+  z-index: -2; animation: hero-suum 14s ease-out both;
+}
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(9,13,11,.86) 0%, rgba(9,13,11,.62) 42%, rgba(9,13,11,.18) 75%, rgba(9,13,11,.1) 100%),
+    linear-gradient(0deg, rgba(9,13,11,.7) 0%, rgba(9,13,11,0) 45%);
+}
+@keyframes hero-suum { from { transform: scale(1.08); } to { transform: scale(1); } }
+.hero__sisu { padding-top: calc(var(--pais-k) + 4rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+.hero h1 {
+  font-size: clamp(2.75rem, 7.2vw, 6.25rem); font-weight: 750; letter-spacing: -0.045em; line-height: .96;
+  max-width: 11.5ch; margin-bottom: 1.75rem;
+}
+.hero__tekst { font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.5; max-width: 34rem; color: rgba(255,255,255,.9); margin-bottom: 2.5rem; }
+.hero__faktid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem;
+  margin-top: clamp(3.5rem, 8vw, 6.5rem); padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.28);
+  font-weight: 600; font-size: 1.0625rem; max-width: 60rem;
+}
+.hero__faktid span {
+  display: block; font-size: .6875rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: rgba(255,255,255,.7); margin-bottom: .4rem;
+}
+
+/* ---------- Teenused ---------- */
+.teenused { padding-block: var(--vahe); }
+.pealkirjarida {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end;
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+.pealkirjarida h2, .riba h2, .koostoo h2, .kontakt h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); letter-spacing: -0.04em; }
+.pealkirjarida h2 { max-width: 14ch; }
+.pealkirjarida__tekst { color: var(--tekst-2); font-size: 1.125rem; max-width: 30rem; }
+
+.teenused__ruudustik { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(3.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+.teenus:nth-child(even) { margin-top: clamp(0rem, 9vw, 8rem); }
+.pildiraam { overflow: hidden; aspect-ratio: 4 / 3; background: var(--hall); margin-bottom: 1.75rem; }
+.pildiraam img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.teenus:hover .pildiraam img { transform: scale(1.045); }
+.teenus h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.03em; margin-bottom: .85rem; }
+.teenus p { color: var(--tekst-2); max-width: 34rem; }
+
+/* ---------- Lai pildiriba ---------- */
+.riba {
+  position: relative; min-height: 88vh; display: flex; align-items: flex-end; color: #fff;
+  background: var(--must); overflow: hidden; isolation: isolate;
+}
+.riba__pilt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; z-index: -2; }
+.riba::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(0deg, #0f1513 0%, rgba(15,21,19,.6) 38%, rgba(15,21,19,.05) 80%),
+    linear-gradient(90deg, rgba(9,13,11,.5) 0%, rgba(9,13,11,0) 60%);
+}
+.riba__sisu { padding-block: clamp(4rem, 8vw, 7rem); }
+.riba h2 { max-width: 15ch; margin-bottom: 1.5rem; }
+.riba p:not(.silt) { max-width: 34rem; font-size: 1.125rem; color: rgba(255,255,255,.9); }
+
+/* ---------- Koostöö (tume) ---------- */
+.meist { background: var(--must); }
+.koostoo { background: var(--must); color: #fff; padding-block: clamp(3rem, 6vw, 6rem) var(--vahe); }
+.koostoo__ruudustik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem clamp(3rem, 8vw, 9rem); }
+.koostoo h2 { max-width: 10ch; margin-bottom: clamp(3rem, 6vw, 5rem); }
+.koostoo__arv { color: rgba(255,255,255,.82); font-size: 1.0625rem; max-width: 16rem; }
+.koostoo__number {
+  display: block; font-size: clamp(5rem, 11vw, 9.5rem); font-weight: 750; letter-spacing: -0.06em; line-height: .85;
+  color: var(--brand-hele); margin-bottom: 1rem;
+}
+.etapp { padding-block: 2rem 2.5rem; border-top: 1px solid rgba(255,255,255,.2); }
+.etapp:last-child { padding-bottom: 0; }
+.etapp h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); margin-bottom: .75rem; }
+.etapp p { color: rgba(255,255,255,.78); max-width: 32rem; }
+
+/* ---------- Kontakt (brändivärv) ---------- */
+.kontakt { background: var(--brand); color: #fff; }
+.kontakt__ruudustik { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 80vh; }
+.kontakt__tekst {
+  padding: var(--vahe) var(--serv); display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  max-width: 820px; margin-left: auto; width: 100%;
+}
+.kontakt h2 { max-width: 13ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.kontakt__telefon {
+  font-size: clamp(2.25rem, 5.4vw, 4.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+  text-decoration: none; white-space: nowrap; border-bottom: 2px solid rgba(255,255,255,.35); padding-bottom: .4rem;
+  transition: border-color .25s;
+}
+.kontakt__telefon:hover { border-color: #fff; }
+.kontakt__epost {
+  margin-top: 1.75rem; font-size: clamp(1.125rem, 1.8vw, 1.5rem); font-weight: 500; text-decoration: none;
+  overflow-wrap: anywhere; border-bottom: 1.5px solid rgba(255,255,255,.35);
+}
+.kontakt__epost:hover { border-color: #fff; }
+.kontakt__koht { margin-top: 1rem; color: rgba(255,255,255,.85); }
+.kontakt__pilt { position: relative; min-height: 24rem; }
+.kontakt__pilt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; }
+
+/* ---------- Jalus ja näidise riba ---------- */
+.jalus { background: var(--must); color: rgba(255,255,255,.85); padding-block: 3.5rem; font-size: .9375rem; }
+.jalus__sisu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; }
+.jalus__nimi { color: #fff; font-weight: 700; font-size: 1.125rem; }
+.jalus__info { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.jalus a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); }
+.jalus a:hover { border-color: #fff; }
+.naidisriba { background: #000; color: #c9d0cc; text-align: center; font-size: .8125rem; padding: .85rem var(--serv); }
+.naidisriba a { color: #fff; white-space: nowrap; }
+
+/* ---------- Ilmumine kerimisel ---------- */
+.js .ilmu { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.js .ilmu.nahtav { opacity: 1; transform: none; }
+
+/* ---------- Murdepunktid: 1024, 768, 480 ---------- */
+@media (max-width: 1024px) {
+  .menuu { gap: 1.5rem; }
+  .pais__telefon-silt { display: none; }
+  .koostoo__ruudustik { grid-template-columns: 1fr; }
+  .koostoo h2 { max-width: 14ch; }
+}
+
+@media (max-width: 860px) {
+  :root { --pais-k: 68px; }
+  .menuu-nupp { display: inline-flex; }
+  .menuu {
+    position: fixed; inset: var(--pais-k) 0 auto 0; flex-direction: column; gap: 0;
+    background: var(--must); color: #fff; padding: 1rem var(--serv) 2rem;
+    transform: translateY(-110%); visibility: hidden; transition: transform .35s ease, visibility .35s;
+    z-index: -1;
+  }
+  .menuu--lahti { transform: none; visibility: visible; }
+  .menuu a { font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; padding: .9rem 0; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .menuu a::after { display: none; }
+  .pais--menuu { background: var(--must); color: #fff; box-shadow: none; }
+  .pais--menuu .pais__telefon { background: transparent; border-color: rgba(255,255,255,.6); }
+
+  .pealkirjarida { grid-template-columns: 1fr; }
+  .teenused__ruudustik { grid-template-columns: 1fr; }
+  .teenus:nth-child(even) { margin-top: 0; }
+  .kontakt__ruudustik { grid-template-columns: 1fr; min-height: 0; }
+  .kontakt__tekst { max-width: none; }
+  .kontakt__pilt { min-height: 0; aspect-ratio: 4 / 3; order: -1; }
+}
+
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  .logo__nimi { font-size: 1.2rem; }
+  .logo__ala { display: none; }
+  .pais__sisu { gap: .5rem; }
+  .pais__telefon { padding: 0 1rem; font-size: .875rem; }
+  .hero__pilt { object-position: 66% 50%; }
+  .hero::after {
+    background: linear-gradient(0deg, rgba(9,13,11,.92) 0%, rgba(9,13,11,.72) 55%, rgba(9,13,11,.2) 100%);
+  }
+  .hero h1 { font-size: clamp(2.125rem, 9.6vw, 2.75rem); }
+  .hero__faktid { grid-template-columns: 1fr 1fr; gap: 1.25rem; font-size: .9375rem; }
+  .hero__faktid li:last-child { display: none; }
+  .nupud .nupp { width: 100%; }
+  .riba { min-height: 75vh; }
+  .kontakt__telefon { font-size: clamp(2rem, 10vw, 2.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .ilmu { opacity: 1; transform: none; }
+}
