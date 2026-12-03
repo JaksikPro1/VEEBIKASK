@@ -106,6 +106,20 @@ def pangapilt(viide):
     viga(f'pilti {viide} pole pildipangas (vaata {valdkond}/pildid.json)')
 
 
+HINNAD_CSS = '''
+.hinnad { padding-block: var(--vahe); background: var(--hall); }
+.hinnad__ruudustik { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.hinnad h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); letter-spacing: -0.04em; margin-bottom: 1.5rem; }
+.hinnad__tekst { color: var(--tekst-2); font-size: 1.125rem; max-width: 30rem; }
+.hinnad__read { border-top: 1px solid var(--tekst); }
+.hinnad__read li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--joon); font-size: 1.125rem; }
+.hinnad__read b { white-space: nowrap; color: var(--brand); }
+.hinnad__markus { color: var(--tekst-2); margin: 1.25rem 0 2rem; }
+@media (max-width: 860px) { .hinnad__ruudustik { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .hinnad__read li { flex-direction: column; gap: .25rem; } }
+'''
+
+
 # ---------- HTML ----------
 def tee(andmefail, uuenda=False):
     d = json.load(open(andmefail, encoding='utf-8'))
@@ -197,6 +211,28 @@ def tee(andmefail, uuenda=False):
     if d.get('asutatud'):
         ld['foundingDate'] = d['asutatud']
 
+    hk = d.get('hinnakiri')   # valikuline: {pealkiri, tekst, read: [[teenus, hind]], markus, nupp}
+    hinnad = ''
+    if hk:
+        read = ''.join(f'\n          <li><span>{e(a)}</span><b>{e(b)}</b></li>' for a, b in hk['read'])
+        hinnad = f'''<section class="hinnad" id="hinnad" aria-labelledby="hinnad-pealkiri">
+    <div class="konteiner hinnad__ruudustik">
+      <div class="ilmu">
+        <p class="silt">Hinnakiri</p>
+        <h2 id="hinnad-pealkiri">{e(hk['pealkiri'])}</h2>
+        <p class="hinnad__tekst">{e(hk['tekst'])}</p>
+      </div>
+      <div class="ilmu">
+        <ul class="hinnad__read">{read}
+        </ul>
+        <p class="hinnad__markus">{e(hk['markus'])}</p>
+        <a class="nupp nupp--brand" href="mailto:{e(epost)}?subject={teema}">{e(hk.get('nupp', 'Küsi hinnapakkumist'))}</a>
+      </div>
+    </div>
+  </section>
+
+  '''
+
     leht = f'''<!doctype html>
 <html lang="et">
 <head>
@@ -224,7 +260,7 @@ def tee(andmefail, uuenda=False):
       <span class="logo__ala">{e(d['logo_ala'])}</span>
     </a>
     <nav class="menuu" id="menuu" aria-label="Peamenüü">
-      <a href="#teenused">Teenused</a>
+      <a href="#teenused">Teenused</a>{chr(10) + '      <a href="#hinnad">Hinnad</a>' if hk else ''}
       <a href="#meist">Meist</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -271,7 +307,7 @@ def tee(andmefail, uuenda=False):
     </div>
   </section>
 
-  <section class="meist" id="meist" aria-labelledby="meist-pealkiri">
+  {hinnad}<section class="meist" id="meist" aria-labelledby="meist-pealkiri">
    <div class="riba">
     <img class="riba__pilt"
          src="{mp['vaike'] or mp['src']}"{srcset(mp, 1800)} width="{mp['w']}" height="{mp['h']}" loading="lazy" decoding="async"
@@ -334,6 +370,8 @@ def tee(andmefail, uuenda=False):
 '''
     if d.get('teenused_nimi'):
         leht = leht.replace('>Teenused</a>', f">{e(d['teenused_nimi'])}</a>").replace('<p class="silt">Teenused</p>', f'<p class="silt">{e(d["teenused_nimi"])}</p>')
+    if hk:
+        open(os.path.join(sihtkaust, 'stiil.css'), 'a', encoding='utf-8').write(HINNAD_CSS)
     if d.get('mitmeleheline'):
         leht = mitmeleht(d, leht, sihtkaust, P, pilt)
     open(os.path.join(sihtkaust, 'index.html'), 'w', encoding='utf-8').write(leht)
@@ -378,6 +416,7 @@ def mitmeleht(d, leht, sihtkaust, P, pilt):
     css = os.path.join(sihtkaust, 'stiil.css')
     open(css, 'a', encoding='utf-8').write('\n.hero--ala { min-height: 56vh; }\n.lisa { padding: clamp(3.5rem, 8vw, 6rem) 0; }\n.lisa__plokk { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.6fr); gap: 1rem 3rem; padding: 2rem 0; border-top: 1px solid var(--joon); }\n@media (max-width: 760px) { .lisa__plokk { grid-template-columns: 1fr; } }\n')
     lk = d['lehed']
+    pea = pea.replace('href="#hinnad"', f'href="{P}/teenused#hinnad"')
 
     def alahero(k):
         a = lk[k]; im = pilt(a['pilt'], None, True)
@@ -467,6 +506,9 @@ def kiri(andmefail):
         tasuta_lisa = f' (domeen, majutus ja kuni 4 väiksemat muudatust). Edasi {haldus} aastas.'
         kaibemaks = 'Hindadele käibemaksu ei lisandu.'
         lopp = 'Kui soovite tellida või midagi muuta, vastake sellele kirjale või helistage +372 5693 8020.'
+    tervitus = k.get('tervitus') or tervitus
+    miks_pealkiri = k.get('miks_pealkiri') or miks_pealkiri
+    miks = k.get('miks') or miks
     lisa = [k['lisa']] if k.get('lisa') else []
     tekst = '\n\n'.join([tervitus, avalause, f'{link_algus}{url}',
                           '\n'.join([miks_pealkiri] + ['• ' + m for m in miks]), *lisa,
