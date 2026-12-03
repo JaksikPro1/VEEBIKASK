@@ -18,8 +18,6 @@
     "silt": "Raamatupidamisbüroo · Tallinn",
     "pealkiri": "Raamatupidamine korras. Tähtajad peetud.",
     "tekst": "V.O.Tamm OÜ peab Tallinna väikeettevõtete raamatupidamist ja nõustab maksuküsimustes. Tegutseme alates 2009. aastast.",
-    "nupp2_tekst": "Küsi pakkumist",
-    "nupp2_teema": "Raamatupidamise pakkumine",
     "faktid": [
       [
         "Alates",
@@ -60,6 +58,9 @@
         "pilt": "raamatupidamine/teenus-noustamine-toolaud.webp"
       }
     ]
+  },
+  "paring": {
+    "valikud": ["Igakuine raamatupidamine", "Palgaarvestus", "Majandusaasta aruanne", "Maksualane nõustamine", "Muu"]
   },
   "meist": {
     "pilt": "linnad/tallinn/tallinn-vanalinn-talveohtul.webp",

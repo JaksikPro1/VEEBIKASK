@@ -73,6 +73,27 @@ section[id] { scroll-margin-top: var(--pais-k); }
 .nupp--kontuur { border: 1.5px solid rgba(255,255,255,.7); color: #fff; }
 .nupp--kontuur:hover { background: #fff; color: var(--must); border-color: #fff; }
 
+/* ---------- Hinnapäringu vorm ---------- */
+.paring { padding-block: var(--vahe); }
+.paring__ruudustik { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2.5rem clamp(2rem, 6vw, 6rem); align-items: start; }
+.paring h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); letter-spacing: -0.04em; margin-bottom: 1.5rem; max-width: 12ch; }
+.paring__tekst { color: var(--tekst-2); font-size: 1.125rem; max-width: 28rem; }
+.vorm { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; }
+.vali { display: flex; flex-direction: column; gap: .4rem; min-width: 0; font-weight: 600; font-size: .875rem; }
+.vali--lai { grid-column: 1 / -1; }
+.vali input, .vali select, .vali textarea {
+  width: 100%; min-height: 3.25rem; padding: .8rem 1rem; font: inherit; font-size: 1rem; font-weight: 400;
+  color: var(--tekst); background-color: #fff; border: 1.5px solid #bcc5c0; border-radius: .75rem;
+}
+.vali select {
+  -webkit-appearance: none; appearance: none; padding-right: 2.75rem; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f1513' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1.1rem center;
+}
+.vali textarea { resize: vertical; min-height: 7.5rem; }
+.vorm__nupp { border: 0; cursor: pointer; font-family: inherit; }
+.vorm__markus { margin-top: .9rem; color: var(--tekst-2); font-size: .875rem; }
+
 /* ---------- Päis ---------- */
 .pais {
   position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--pais-k); color: #fff;
@@ -111,6 +132,10 @@ section[id] { scroll-margin-top: var(--pais-k); }
 .pais--tahke .pais__telefon { background: var(--brand); border-color: var(--brand); color: #fff; }
 .pais--tahke .pais__telefon:hover { background: var(--brand-tume); }
 .pais__telefon-silt { font-weight: 500; opacity: .85; }
+.pais__paring {
+  display: none; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.1rem;
+  border-radius: 999px; background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; font-size: .875rem; white-space: nowrap;
+}
 
 .menuu-nupp {
   display: none; width: 2.75rem; height: 2.75rem; border: 0; padding: 0; background: transparent;
@@ -256,6 +281,10 @@ section[id] { scroll-margin-top: var(--pais-k); }
 @media (max-width: 860px) {
   :root { --pais-k: 68px; }
   .menuu-nupp { display: inline-flex; }
+  .pais__telefon { display: none; }
+  .pais__paring { display: inline-flex; }
+  .logo { min-width: 0; }
+  .paring__ruudustik { grid-template-columns: 1fr; }
   .menuu {
     position: fixed; inset: var(--pais-k) 0 auto 0; flex-direction: column; gap: 0;
     background: var(--must); color: #fff; padding: 1rem var(--serv) 2rem;
@@ -280,18 +309,37 @@ section[id] { scroll-margin-top: var(--pais-k); }
   body { font-size: 1rem; }
   .logo__nimi { font-size: 1.2rem; }
   .logo__ala { display: none; }
-  .pais__sisu { gap: .5rem; }
-  .pais__telefon { padding: 0 1rem; font-size: .875rem; }
-  .hero__pilt { object-position: 66% 50%; }
-  .hero::after {
-    background: linear-gradient(0deg, rgba(9,13,11,.92) 0%, rgba(9,13,11,.72) 55%, rgba(9,13,11,.2) 100%);
-  }
-  .hero h1 { font-size: clamp(2.125rem, 9.6vw, 2.75rem); }
-  .hero__faktid { grid-template-columns: 1fr 1fr; gap: 1.25rem; font-size: .9375rem; }
-  .hero__faktid li:last-child { display: none; }
+  .pais__sisu { gap: .5rem; padding-inline: 1rem; }
+  .pais__tegevus { gap: .25rem; }
+  .pais__paring { padding: 0 .9rem; font-size: .8125rem; }
+  .logo__nimi { overflow-wrap: break-word; line-height: 1.05; }
+  .menuu-nupp { width: 2.5rem; margin-right: -.4rem; }
+  .pais { background: var(--must); }
+  .pais::before { display: none; }
+  .pais--tahke { background: rgba(255,255,255,.97); }
+  .pais--menuu { background: var(--must); }
+  /* Hero telefonis: pilt eraldi ribana üleval, tekst selle all (täiskõrguses taust venitas pildi uduseks) */
+  .hero, .hero.hero--ala { display: block; min-height: 0; padding-top: var(--pais-k); }
+  .hero__pilt { position: static; display: block; width: 100%; height: 13.5rem; object-position: 50% 50%; animation: none; }
+  .hero::after { display: none; }
+  .hero__sisu { padding-top: 1.75rem; padding-bottom: 2.25rem; }
+  .hero .silt { letter-spacing: .12em; margin-bottom: .9rem; }
+  .hero h1 { font-size: clamp(1.875rem, 8.4vw, 2.5rem); line-height: 1.06; letter-spacing: -0.035em; max-width: none; margin-bottom: 1rem; text-wrap: balance; overflow-wrap: break-word; }
+  .hero__tekst { margin-bottom: 1.5rem; text-wrap: pretty; }
+  .hero__faktid { grid-template-columns: 1fr; gap: 0; margin-top: 1.75rem; padding-top: 0; font-size: .9375rem; }
+  .hero__faktid li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.18); text-align: right; }
+  .hero__faktid li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hero__faktid span { margin-bottom: 0; text-align: left; }
+  .vorm { grid-template-columns: 1fr; }
+  .vorm__nupp { width: 100%; }
   .nupud .nupp { width: 100%; }
   .riba { min-height: 75vh; }
   .kontakt__telefon { font-size: clamp(2rem, 10vw, 2.5rem); }
+}
+
+@media (max-width: 360px) {
+  .logo__nimi { font-size: .875rem; }
+  .pais__paring { padding: 0 .65rem; font-size: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

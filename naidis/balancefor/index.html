@@ -79,6 +79,7 @@
       <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="pais__tegevus">
+      <a class="pais__paring" href="#paring">Küsi hinnapakkumist</a>
       <a class="pais__telefon" href="tel:+37255525259"><span class="pais__telefon-silt">Helista</span> +372 5552 5259</a>
       <button class="menuu-nupp" type="button" aria-expanded="false" aria-controls="menuu">
         <span class="menuu-nupp__jooned" aria-hidden="true"></span>
@@ -99,8 +100,8 @@
       <h1 id="hero-pealkiri">Raamatupidamine korras. Teie tegelete oma tööga.</h1>
       <p class="hero__tekst">OÜ Balancefor peab äriühingute, korteriühistute ja FIE-de raamatupidamist ning koostab aastaaruandeid. Tegutseme Tallinnas alates 2010. aastast.</p>
       <div class="nupud">
-        <a class="nupp nupp--brand" href="tel:+37255525259">Helista +372 5552 5259</a>
-        <a class="nupp nupp--kontuur" href="mailto:jelena@balancefor.ee?subject=Raamatupidamise%20pakkumine">Küsi pakkumist</a>
+        <a class="nupp nupp--brand" href="#paring">Küsi hinnapakkumist</a>
+        <a class="nupp nupp--kontuur" href="tel:+37255525259">Helista +372 5552 5259</a>
       </div>
       <ul class="hero__faktid" aria-label="Lühidalt">
         <li><span>Alates</span>2010</li>
@@ -175,7 +176,7 @@
           <li><span>Aastaaruande koostamine</span><b>kokkuleppel</b></li>
         </ul>
         <p class="hinnad__markus">Täpse hinna ütleme pärast lühikest vestlust teie vajadustest.</p>
-        <a class="nupp nupp--brand" href="mailto:jelena@balancefor.ee?subject=Raamatupidamise%20pakkumine">Küsi hinnapakkumist</a>
+        <a class="nupp nupp--brand" href="#paring">Küsi hinnapakkumist</a>
       </div>
     </div>
   </section>
@@ -215,6 +216,36 @@
       </div>
     </div>
    </div>
+  </section>
+
+  <section class="paring" id="paring" aria-labelledby="paring-pealkiri">
+    <div class="konteiner paring__ruudustik">
+      <div class="ilmu">
+        <p class="silt">Hinnapakkumine</p>
+        <h2 id="paring-pealkiri">Küsige hinnapakkumist</h2>
+        <p class="paring__tekst">Valige teenus, lisage oma andmed ja saatke päring e-kirjaga.</p>
+      </div>
+      <form class="vorm ilmu" id="paringuvorm" action="mailto:jelena@balancefor.ee" method="post" enctype="text/plain"
+            data-epost="jelena@balancefor.ee" data-teema="Hinnapäring" data-algus="Tere! Soovin hinnapakkumist.">
+        <label class="vali vali--lai"><span>Teenus</span><select name="teenus">
+          <option>Äriühingu raamatupidamine</option>
+          <option>Korteriühistu raamatupidamine</option>
+          <option>FIE raamatupidamine</option>
+          <option>Palgaarvestus</option>
+          <option>Aastaaruande koostamine</option>
+          <option>Muu</option>
+        </select></label>
+        <label class="vali"><span>Nimi</span><input name="nimi" type="text" autocomplete="name" required></label>
+        <label class="vali"><span>Firma nimi</span><input name="firma" type="text" autocomplete="organization"></label>
+        <label class="vali vali--lai"><span>Telefon</span><input name="telefon" type="tel" autocomplete="tel" required></label>
+        <label class="vali vali--lai"><span>Sõnum</span><textarea name="sonum" rows="4"></textarea></label>
+        <div class="vali--lai">
+          <button class="nupp nupp--brand vorm__nupp" type="submit">Saada päring</button>
+          <p class="vorm__markus">Avaneb Teie e-posti rakendus, kus kiri on juba valmis. Saatke see sealt ära.</p>
+          <p class="vorm__markus vorm__varu" hidden><a href="mailto:jelena@balancefor.ee">Kui kiri ei avanenud, vajutage siia</a></p>
+        </div>
+      </form>
+    </div>
   </section>
 
   <section class="kontakt" id="kontakt" aria-labelledby="kontakt-pealkiri">

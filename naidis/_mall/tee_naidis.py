@@ -200,7 +200,6 @@ def tee(andmefail, uuenda=False):
         </div>''' for et in k['etapid'])
     arv = (f'\n        <p class="koostoo__arv"><span class="koostoo__number">{e(k["arv"])}</span> {e(k["arv_tekst"])}</p>'
            if k.get('arv') else '')
-    teema = re.sub(r'\s', '%20', h.get('nupp2_teema', 'Hinnapäring'))
 
     ld = {'@context': 'https://schema.org', '@type': d.get('schema_tyyp', 'LocalBusiness'), 'name': d['nimi'],
           'legalName': d['nimi'], 'identifier': d['registrikood'], 'telephone': tel, 'email': epost,
@@ -210,6 +209,38 @@ def tee(andmefail, uuenda=False):
               {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': c['pealkiri']}} for c in t['kaardid']]}}
     if d.get('asutatud'):
         ld['foundingDate'] = d['asutatud']
+
+    # hinnapäringu vorm (kõigil näidistel); d['paring'] = {valikud, pealkiri, tekst} on valikuline
+    pq = d.get('paring', {})
+    valikud = pq.get('valikud') or [c['pealkiri'] for c in t['kaardid']]
+    if 'Muu' not in valikud:
+        valikud = valikud + ['Muu']
+    options = ''.join(f'\n          <option>{e(v)}</option>' for v in valikud)
+    paring = f'''<section class="paring" id="paring" aria-labelledby="paring-pealkiri">
+    <div class="konteiner paring__ruudustik">
+      <div class="ilmu">
+        <p class="silt">Hinnapakkumine</p>
+        <h2 id="paring-pealkiri">{e(pq.get('pealkiri', 'Küsige hinnapakkumist'))}</h2>
+        <p class="paring__tekst">{e(pq.get('tekst', 'Valige teenus, lisage oma andmed ja saatke päring e-kirjaga.'))}</p>
+      </div>
+      <form class="vorm ilmu" id="paringuvorm" action="mailto:{e(epost)}" method="post" enctype="text/plain"
+            data-epost="{e(epost)}" data-teema="Hinnapäring" data-algus="Tere! Soovin hinnapakkumist.">
+        <label class="vali vali--lai"><span>Teenus</span><select name="teenus">{options}
+        </select></label>
+        <label class="vali"><span>Nimi</span><input name="nimi" type="text" autocomplete="name" required></label>
+        <label class="vali"><span>Firma nimi</span><input name="firma" type="text" autocomplete="organization"></label>
+        <label class="vali vali--lai"><span>Telefon</span><input name="telefon" type="tel" autocomplete="tel" required></label>
+        <label class="vali vali--lai"><span>Sõnum</span><textarea name="sonum" rows="4"></textarea></label>
+        <div class="vali--lai">
+          <button class="nupp nupp--brand vorm__nupp" type="submit">Saada päring</button>
+          <p class="vorm__markus">Avaneb Teie e-posti rakendus, kus kiri on juba valmis. Saatke see sealt ära.</p>
+          <p class="vorm__markus vorm__varu" hidden><a href="mailto:{e(epost)}">Kui kiri ei avanenud, vajutage siia</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  '''
 
     hk = d.get('hinnakiri')   # valikuline: {pealkiri, tekst, read: [[teenus, hind]], markus, nupp}
     hinnad = ''
@@ -226,7 +257,7 @@ def tee(andmefail, uuenda=False):
         <ul class="hinnad__read">{read}
         </ul>
         <p class="hinnad__markus">{e(hk['markus'])}</p>
-        <a class="nupp nupp--brand" href="mailto:{e(epost)}?subject={teema}">{e(hk.get('nupp', 'Küsi hinnapakkumist'))}</a>
+        <a class="nupp nupp--brand" href="#paring">{e(hk.get('nupp', 'Küsi hinnapakkumist'))}</a>
       </div>
     </div>
   </section>
@@ -265,6 +296,7 @@ def tee(andmefail, uuenda=False):
       <a href="#kontakt">Kontakt</a>
     </nav>
     <div class="pais__tegevus">
+      <a class="pais__paring" href="#paring">Küsi hinnapakkumist</a>
       <a class="pais__telefon" href="{tel_href}"><span class="pais__telefon-silt">Helista</span> {e(tel)}</a>
       <button class="menuu-nupp" type="button" aria-expanded="false" aria-controls="menuu">
         <span class="menuu-nupp__jooned" aria-hidden="true"></span>
@@ -285,8 +317,8 @@ def tee(andmefail, uuenda=False):
       <h1 id="hero-pealkiri">{e(h['pealkiri'])}</h1>
       <p class="hero__tekst">{e(h['tekst'])}</p>
       <div class="nupud">
-        <a class="nupp nupp--brand" href="{tel_href}">Helista {e(tel)}</a>
-        <a class="nupp nupp--kontuur" href="mailto:{e(epost)}?subject={e(teema)}">{e(h.get('nupp2_tekst', 'Küsi pakkumist'))}</a>
+        <a class="nupp nupp--brand" href="#paring">Küsi hinnapakkumist</a>
+        <a class="nupp nupp--kontuur" href="{tel_href}">Helista {e(tel)}</a>
       </div>{f"""
       <ul class="hero__faktid" aria-label="Lühidalt">{faktid}
       </ul>""" if faktid else ''}
@@ -331,7 +363,7 @@ def tee(andmefail, uuenda=False):
    </div>
   </section>
 
-  <section class="kontakt" id="kontakt" aria-labelledby="kontakt-pealkiri">
+  {paring}<section class="kontakt" id="kontakt" aria-labelledby="kontakt-pealkiri">
     <div class="kontakt__ruudustik">
       <div class="kontakt__tekst konteiner-pool ilmu">
         <p class="silt silt--hele">Kontakt</p>
@@ -407,7 +439,7 @@ def mitmeleht(d, leht, sihtkaust, P, pilt):
     def koht(m):
         return leht.index(m)
     i_main, i_t, i_m, i_k, i_l = (koht('<main id="sisu">'), koht('<section class="teenused"'), koht('<section class="meist"'),
-                                  koht('<section class="kontakt"'), koht('</main>'))
+                                  koht('<section class="paring"'), koht('</main>'))  # vorm käib koos kontaktiga
     nimed = {'teenused': d.get('teenused_nimi', 'Teenused'), 'meist': 'Meist', 'kontakt': 'Kontakt'}
     pea, jalg = leht[:i_main] + '<main id="sisu">\n\n  ', leht[i_l:]
     for k in nimed:
@@ -434,6 +466,8 @@ def mitmeleht(d, leht, sihtkaust, P, pilt):
              'kontakt': alahero('kontakt') + plokid(lk['kontakt']['plokid']) + kont}
     for k, sisu in sisud.items():
         h = pea + sisu + jalg
+        if k != 'kontakt':
+            h = h.replace('href="#paring"', f'href="{P}/kontakt#paring"')
         h = re.sub(r'<title>.*?</title>', f'<title>{e(nimed[k])} – {e(d["nimi"])}</title>', h, count=1)
         h = re.sub(r'<link rel="preload" as="image"[^>]*>\n', '', h)
         os.makedirs(os.path.join(sihtkaust, k))

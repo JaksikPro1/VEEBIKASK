@@ -33,6 +33,27 @@
     });
   }
 
+  // Hinnapäringu vorm: avab e-posti rakenduse valmis kirjaga (serverit pole)
+  var vorm = document.getElementById('paringuvorm');
+  if (vorm) {
+    vorm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      function vaartus(n) { return vorm.elements[n].value.trim(); }
+      function silt(n) { return vorm.elements[n].parentNode.querySelector('span').textContent; }
+      var read = ['teenus', 'nimi', 'firma', 'telefon'].filter(vaartus).map(function (n) {
+        return silt(n) + ': ' + vaartus(n);
+      });
+      if (vaartus('sonum')) read.push('', silt('sonum') + ':', vaartus('sonum'));
+      var teema = vorm.dataset.teema + ': ' + vaartus('teenus') + ' – ' + (vaartus('firma') || vaartus('nimi'));
+      var sisu = [vorm.dataset.algus, ''].concat(read).join('\n').replace(/\r?\n/g, '\r\n');
+      var url = 'mailto:' + vorm.dataset.epost + '?subject=' + encodeURIComponent(teema) + '&body=' + encodeURIComponent(sisu);
+      var varu = vorm.querySelector('.vorm__varu');
+      varu.querySelector('a').href = url;
+      varu.hidden = false;
+      window.location.href = url;
+    });
+  }
+
   // Sisu ilmub kerimisel
   var osad = document.querySelectorAll('.ilmu');
   var vahendatud = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
